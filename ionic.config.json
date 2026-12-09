@@ -1,0 +1,7 @@
+{
+  "name": "koala-music-score",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
