@@ -1,5 +1,8 @@
 import {
+  IonButton,
+  IonButtons,
   IonContent,
+  IonFooter,
   IonIcon,
   IonItem,
   IonLabel,
@@ -8,48 +11,70 @@ import {
   IonMenu,
   IonMenuToggle,
   IonNote,
+  IonToolbar,
 } from '@ionic/react';
 import { msg } from '@lingui/core/macro';
 import { useLocation, useNavigate } from 'react-router';
 
 import { APPICONS } from '@/constants';
+import { appConfig } from '@/core/config';
+import { settings } from '@/core/settings/settings.service';
+import CatchClickLabel from '@/shared/components/CatchClickLabel';
+import useSetting from '@/shared/hooks/useSetting';
 import { MessageDescriptor } from '@lingui/core';
 import { useLingui } from '@lingui/react/macro';
+import { useMemo } from 'react';
 import useAppInfo from '../hooks/useAppInfo';
+import useShowDevTools from '../hooks/useShowDevTools';
+import { DEV_TOOLS_ROUTE, PROJECTS_ROUTE, SETTINGS_ROUTE } from '../routes';
 import './Menu.css';
 
 interface AppPage {
   url: string;
-  mdIcon: string;
+  icon: string;
   title: MessageDescriptor;
 }
 
 const appPages: AppPage[] = [
   {
     title: msg`Projects`,
-    url: '/projects',
-    mdIcon: APPICONS.home,
+    url: PROJECTS_ROUTE,
+    icon: APPICONS.home,
   },
   {
     title: msg`Settings`,
-    url: '/settings',
-    mdIcon: APPICONS.settingsPage,
+    url: SETTINGS_ROUTE,
+    icon: APPICONS.settingsPage,
   },
 ];
 
 const Menu: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const appName = useAppInfo();
+  const theme = useSetting('theme');
+  const appInfo = useAppInfo();
+  const showDevTools = useShowDevTools();
   const { i18n } = useLingui();
+
+  const finalAppPages = useMemo(() => {
+    const pages = [...appPages];
+    if (showDevTools) {
+      pages.push({
+        title: msg`Dev Tools`,
+        url: DEV_TOOLS_ROUTE,
+        icon: APPICONS.devToolsPage,
+      });
+    }
+    return pages;
+  }, [showDevTools]);
 
   return (
     <IonMenu contentId="main" type="overlay">
       <IonContent>
-        <IonList id="inbox-list">
-          <IonListHeader>Koala Music Score</IonListHeader>
-          <IonNote>{appName?.name}</IonNote>
-          {appPages.map((appPage, index) => {
+        <IonList id="inbox-list" lines="none">
+          <IonListHeader>{appInfo?.name}</IonListHeader>
+          <IonNote>{appInfo?.short_name}</IonNote>
+          {finalAppPages.map((appPage, index) => {
             return (
               <IonMenuToggle key={index} autoHide={false}>
                 <IonItem
@@ -61,7 +86,7 @@ const Menu: React.FC = () => {
                   lines="none"
                   detail={false}
                 >
-                  <IonIcon aria-hidden="true" slot="start" md={appPage.mdIcon} />
+                  <IonIcon aria-hidden="true" slot="start" md={appPage.icon} />
                   <IonLabel>{i18n._(appPage.title)}</IonLabel>
                 </IonItem>
               </IonMenuToggle>
@@ -69,6 +94,30 @@ const Menu: React.FC = () => {
           })}
         </IonList>
       </IonContent>
+      <IonFooter>
+        <IonToolbar>
+          <IonItem slot="start" lines="none">
+            <CatchClickLabel
+              goalClicks={7}
+              onFinalClick={() => {
+                settings.set('showDevTools', true);
+              }}
+            >
+              {appConfig.APP_VERSION}
+            </CatchClickLabel>
+          </IonItem>
+          <IonButtons slot="end">
+            <IonButton
+              onClick={() => {
+                settings.setTheme(theme === 'dark' ? 'light' : 'dark');
+              }}
+            >
+              {theme === 'light' && <IonIcon icon={APPICONS.themeLight}></IonIcon>}
+              {theme === 'dark' && <IonIcon icon={APPICONS.themeDark}></IonIcon>}
+            </IonButton>
+          </IonButtons>
+        </IonToolbar>
+      </IonFooter>
     </IonMenu>
   );
 };

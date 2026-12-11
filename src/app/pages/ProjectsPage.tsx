@@ -1,9 +1,7 @@
 import _TemplatePage from './_TemplatePage';
 
-type ProjectsPageProps = {};
-
-const ProjectsPage = ({}: ProjectsPageProps) => {
-  return <_TemplatePage name="Projects" />;
+const ProjectsPage = () => {
+  return <_TemplatePage name="Projects">projects content</_TemplatePage>;
 };
 
 export default ProjectsPage;
