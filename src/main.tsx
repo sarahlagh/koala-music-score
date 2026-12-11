@@ -1,8 +1,14 @@
+import { i18n } from '@lingui/core';
 import React, { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
+import { messages as enMessages } from './locales/en/messages';
 
 import LoadingApp from './app/pages/LoadingApp';
+import { appConfig } from './core/config';
 import { plt } from './core/infra/platform.service';
+
+i18n.load(appConfig.DEFAULT_LANG, enMessages);
+i18n.activate(appConfig.DEFAULT_LANG);
 
 /* need to import plt before App */
 console.log('detected platform', plt.getPlatform());

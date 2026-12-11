@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages=JSON.parse("{\"YlLS_7\":[\"Test Lingui\"]}")as Messages;

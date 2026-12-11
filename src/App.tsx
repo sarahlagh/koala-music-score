@@ -38,6 +38,9 @@ import '@ionic/react/css/palettes/dark.system.css';
 /* Theme variables */
 import './theme/variables.css';
 
+import { i18n } from '@lingui/core';
+import { I18nProvider } from '@lingui/react';
+
 /** Polyfill */
 import { appInit } from './app-init';
 import TinybaseProvider from './app/providers/TinybaseProvider';
@@ -51,20 +54,22 @@ appInit();
 
 const App: React.FC = () => {
   return (
-    <TinybaseProvider>
-      <IonApp>
-        <IonReactRouter>
-          <IonSplitPane contentId="main">
-            <Menu />
-            <IonRouterOutlet id="main">
-              <Route path="/" element={<Navigate to="/projects" replace />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-            </IonRouterOutlet>
-          </IonSplitPane>
-        </IonReactRouter>
-      </IonApp>
-    </TinybaseProvider>
+    <I18nProvider i18n={i18n}>
+      <TinybaseProvider>
+        <IonApp>
+          <IonReactRouter>
+            <IonSplitPane contentId="main">
+              <Menu />
+              <IonRouterOutlet id="main">
+                <Route path="/" element={<Navigate to="/projects" replace />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+              </IonRouterOutlet>
+            </IonSplitPane>
+          </IonReactRouter>
+        </IonApp>
+      </TinybaseProvider>
+    </I18nProvider>
   );
 };
 
