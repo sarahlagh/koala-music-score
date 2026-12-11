@@ -13,6 +13,11 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
+    rollupOptions: {
+      treeshake: {
+        moduleSideEffects: [{ test: /^src\/core\/infra\/polyfills/, sideEffects: true }],
+      },
+    },
   },
   resolve: {
     alias: {

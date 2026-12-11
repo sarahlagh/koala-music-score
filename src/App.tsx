@@ -1,3 +1,5 @@
+import './core/db/store';
+
 import { IonApp, IonRouterOutlet, IonSplitPane, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import { Navigate, Route } from 'react-router-dom';
@@ -36,6 +38,8 @@ import '@ionic/react/css/palettes/dark.system.css';
 /* Theme variables */
 import './theme/variables.css';
 
+/** Polyfill */
+import './core/infra/polyfills/log-polyfill';
 
 setupIonicReact();
 
