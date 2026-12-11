@@ -1,7 +1,7 @@
-import TemplatePage from './TemplatePage';
+import _TemplatePage from './_TemplatePage';
 
 const SettingsPage = () => {
-  return <TemplatePage name="Settings" />;
+  return <_TemplatePage name="Settings" />;
 };
 
 export default SettingsPage;

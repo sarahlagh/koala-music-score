@@ -1,12 +1,6 @@
 import './core/db/store';
 
-import { IonApp, IonRouterOutlet, IonSplitPane, setupIonicReact } from '@ionic/react';
-import { IonReactRouter } from '@ionic/react-router';
-import { Navigate, Route } from 'react-router-dom';
-
-import Menu from './app/components/Menu';
-import ProjectsPage from './app/pages/ProjectsPage';
-import SettingsPage from './app/pages/SettingsPage';
+import { IonApp, setupIonicReact } from '@ionic/react';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -42,8 +36,11 @@ import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 
 /** Polyfill */
+import { BrowserRouter } from 'react-router';
 import { appInit } from './app-init';
+import MainLayout from './app/MainLayout';
 import TinybaseProvider from './app/providers/TinybaseProvider';
+import { plt } from './core/infra/platform.service';
 import './core/infra/polyfills/log-polyfill';
 
 setupIonicReact({
@@ -56,18 +53,11 @@ const App: React.FC = () => {
   return (
     <I18nProvider i18n={i18n}>
       <TinybaseProvider>
-        <IonApp>
-          <IonReactRouter>
-            <IonSplitPane contentId="main">
-              <Menu />
-              <IonRouterOutlet id="main">
-                <Route path="/" element={<Navigate to="/projects" replace />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/settings" element={<SettingsPage />} />
-              </IonRouterOutlet>
-            </IonSplitPane>
-          </IonReactRouter>
-        </IonApp>
+        <BrowserRouter>
+          <IonApp className={plt.getPlatform()}>
+            <MainLayout />
+          </IonApp>
+        </BrowserRouter>
       </TinybaseProvider>
     </I18nProvider>
   );

@@ -9,59 +9,60 @@ import {
   IonMenuToggle,
   IonNote,
 } from '@ionic/react';
-import {
-  mailOutline,
-  mailSharp,
-  paperPlaneOutline,
-  paperPlaneSharp
-} from 'ionicons/icons';
-import { useLocation } from 'react-router-dom';
+import { msg } from '@lingui/core/macro';
+import { useLocation, useNavigate } from 'react-router';
+
+import { APPICONS } from '@/constants';
+import { MessageDescriptor } from '@lingui/core';
+import { useLingui } from '@lingui/react/macro';
+import useAppInfo from '../hooks/useAppInfo';
 import './Menu.css';
 
 interface AppPage {
   url: string;
-  iosIcon: string;
   mdIcon: string;
-  title: string;
+  title: MessageDescriptor;
 }
 
 const appPages: AppPage[] = [
   {
-    title: 'Projects',
+    title: msg`Projects`,
     url: '/projects',
-    iosIcon: mailOutline,
-    mdIcon: mailSharp,
+    mdIcon: APPICONS.home,
   },
   {
-    title: 'Settings',
+    title: msg`Settings`,
     url: '/settings',
-    iosIcon: paperPlaneOutline,
-    mdIcon: paperPlaneSharp,
+    mdIcon: APPICONS.settingsPage,
   },
 ];
 
-
 const Menu: React.FC = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const appName = useAppInfo();
+  const { i18n } = useLingui();
 
   return (
     <IonMenu contentId="main" type="overlay">
       <IonContent>
         <IonList id="inbox-list">
           <IonListHeader>Koala Music Score</IonListHeader>
-          <IonNote>hi@ionicframework.com</IonNote>
+          <IonNote>{appName?.name}</IonNote>
           {appPages.map((appPage, index) => {
             return (
               <IonMenuToggle key={index} autoHide={false}>
                 <IonItem
                   className={location.pathname === appPage.url ? 'selected' : ''}
-                  routerLink={appPage.url}
-                  routerDirection="none"
+                  onClick={() => {
+                    navigate(appPage.url);
+                  }}
+                  button
                   lines="none"
                   detail={false}
                 >
-                  <IonIcon aria-hidden="true" slot="start" ios={appPage.iosIcon} md={appPage.mdIcon} />
-                  <IonLabel>{appPage.title}</IonLabel>
+                  <IonIcon aria-hidden="true" slot="start" md={appPage.mdIcon} />
+                  <IonLabel>{i18n._(appPage.title)}</IonLabel>
                 </IonItem>
               </IonMenuToggle>
             );

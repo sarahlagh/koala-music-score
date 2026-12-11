@@ -1,9 +1,9 @@
-import TemplatePage from "./TemplatePage";
+import _TemplatePage from './_TemplatePage';
 
-type ProjectsPageProps = {}
- 
+type ProjectsPageProps = {};
+
 const ProjectsPage = ({}: ProjectsPageProps) => {
-    return <TemplatePage name="Projects"/>;
-}
- 
+  return <_TemplatePage name="Projects" />;
+};
+
 export default ProjectsPage;
