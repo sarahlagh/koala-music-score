@@ -1,3 +1,4 @@
+import css from '@eslint/css';
 import ionic from '@ionic/eslint-config/recommended.js';
 import vitest from '@vitest/eslint-plugin';
 import pluginLingui from 'eslint-plugin-lingui';
