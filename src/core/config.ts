@@ -2,6 +2,7 @@ class AppConfig implements ImportMetaEnv {
   APP_VERSION = '0.0.0';
   IS_RELEASE = false;
   DEFAULT_LANG = 'en';
+  SCHEDULER_INTERVAL = 1000;
   DEV_ENABLE_TINYBASE_INSPECTOR = false;
   DEV_OVERRIDE_PLATFORM?: 'web' | 'android' | 'electron';
 

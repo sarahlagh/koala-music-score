@@ -39,24 +39,32 @@ import '@ionic/react/css/palettes/dark.system.css';
 import './theme/variables.css';
 
 /** Polyfill */
+import { appInit } from './app-init';
+import TinybaseProvider from './app/providers/TinybaseProvider';
 import './core/infra/polyfills/log-polyfill';
 
-setupIonicReact();
+setupIonicReact({
+  sanitizerEnabled: true,
+});
+
+appInit();
 
 const App: React.FC = () => {
   return (
-    <IonApp>
-      <IonReactRouter>
-        <IonSplitPane contentId="main">
-          <Menu />
-          <IonRouterOutlet id="main">
-            <Route path="/" element={<Navigate to="/projects" replace />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-          </IonRouterOutlet>
-        </IonSplitPane>
-      </IonReactRouter>
-    </IonApp>
+    <TinybaseProvider>
+      <IonApp>
+        <IonReactRouter>
+          <IonSplitPane contentId="main">
+            <Menu />
+            <IonRouterOutlet id="main">
+              <Route path="/" element={<Navigate to="/projects" replace />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+            </IonRouterOutlet>
+          </IonSplitPane>
+        </IonReactRouter>
+      </IonApp>
+    </TinybaseProvider>
   );
 };
 

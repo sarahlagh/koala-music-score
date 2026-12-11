@@ -1,13 +1,13 @@
-import { IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar } from "@ionic/react";
-
-import ExploreContainer from "../../components/ExploreContainer";
+import { MAIN_CONTENT_ID } from '@/constants';
+import { IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 
 type TemplatePageProps = {
-    name: string
-}
- 
-const TemplatePage = ({name}: TemplatePageProps) => {
-    return <IonPage>
+  name: string;
+};
+
+const TemplatePage = ({ name }: TemplatePageProps) => {
+  return (
+    <IonPage id={MAIN_CONTENT_ID}>
       <IonHeader>
         <IonToolbar>
           <IonButtons slot="start">
@@ -25,7 +25,8 @@ const TemplatePage = ({name}: TemplatePageProps) => {
         </IonHeader>
         {name}
       </IonContent>
-    </IonPage>;
-}
- 
+    </IonPage>
+  );
+};
+
 export default TemplatePage;
