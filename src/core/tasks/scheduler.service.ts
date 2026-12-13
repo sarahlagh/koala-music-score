@@ -128,7 +128,7 @@ class TaskScheduler {
       console.warn('task flushed with no callback', taskId, name);
     } else {
       entry.callback(inputs);
-      if (entry.nextOccurence || 0 > 0) {
+      if ((entry.nextOccurence || 0) > 0) {
         this.in(entry.nextOccurence!, name, inputs);
       }
     }

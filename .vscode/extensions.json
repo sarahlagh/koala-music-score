@@ -1,7 +1,3 @@
 {
-  "recommendations": [
-    "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode",
-    "Webnative.webnative"
-  ]
+  "recommendations": ["oxc.oxc-vscode", "esbenp.prettier-vscode", "Webnative.webnative"]
 }
