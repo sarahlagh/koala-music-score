@@ -1,7 +1,7 @@
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-  plugins: ['eslint', 'typescript', 'oxc', 'react', 'vitest'],
+  plugins: ['eslint', 'typescript', 'oxc', 'react', 'vitest', 'import'],
 
   jsPlugins: ['eslint-plugin-lingui'],
 
@@ -35,7 +35,7 @@ export default defineConfig({
             message: 'Import from tests forbidden',
           },
           {
-            group: ['../../*'],
+            group: ['../../**'],
             message: 'Avoid deep relative imports; use aliases',
           },
         ],
