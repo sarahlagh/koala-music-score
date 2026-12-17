@@ -1,7 +1,9 @@
+import { useLingui } from '@lingui/react/macro';
 import _TemplatePage from './_TemplatePage';
 
 const ProjectsPage = () => {
-  return <_TemplatePage name="Projects">projects content</_TemplatePage>;
+  const { t } = useLingui();
+  return <_TemplatePage name={t`Projects`}>TODO</_TemplatePage>;
 };
 
 export default ProjectsPage;

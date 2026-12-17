@@ -1,7 +1,9 @@
+import { useLingui } from '@lingui/react/macro';
 import _TemplatePage from './_TemplatePage';
 
 const SettingsPage = () => {
-  return <_TemplatePage name="Settings">settings content</_TemplatePage>;
+  const { t } = useLingui();
+  return <_TemplatePage name={t`Settings`}>TODO</_TemplatePage>;
 };
 
 export default SettingsPage;

@@ -22,7 +22,7 @@ import { settings } from '@/core/settings/settings.service';
 import CatchClickLabel from '@/shared/components/CatchClickLabel';
 import useSetting from '@/shared/hooks/useSetting';
 import { MessageDescriptor } from '@lingui/core';
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useMemo } from 'react';
 import useAppInfo from '../hooks/useAppInfo';
 import useShowDevTools from '../hooks/useShowDevTools';
@@ -73,7 +73,9 @@ const Menu: React.FC = () => {
       <IonContent>
         <IonList id="inbox-list" lines="none">
           <IonListHeader>{appInfo?.name}</IonListHeader>
-          <IonNote>{appInfo?.short_name}</IonNote>
+          <IonNote>
+            <Trans>A midi reader</Trans>
+          </IonNote>
           {finalAppPages.map((appPage, index) => {
             return (
               <IonMenuToggle key={index} autoHide={false}>

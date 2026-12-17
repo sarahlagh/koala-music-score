@@ -1,4 +1,6 @@
+import { MAIN_CONTENT_ID } from '@/constants';
 import useSetting from '@/shared/hooks/useSetting';
+import { IonPage, IonSplitPane } from '@ionic/react';
 import { useEffect } from 'react';
 import AppRouterOutlet from './AppRouterOutlet';
 import Menu from './components/Menu';
@@ -11,10 +13,12 @@ const MainLayout = () => {
   }, [theme]);
 
   return (
-    <>
+    <IonSplitPane id="main-split-pane" when={'md'} contentId={MAIN_CONTENT_ID}>
       <Menu />
-      <AppRouterOutlet />
-    </>
+      <IonPage id={MAIN_CONTENT_ID}>
+        <AppRouterOutlet />
+      </IonPage>
+    </IonSplitPane>
   );
 };
 

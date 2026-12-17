@@ -1,13 +1,15 @@
+import { useLingui } from '@lingui/react/macro';
+import NotFound from '../components/NotFound';
 import useShowDevTools from '../hooks/useShowDevTools';
 import _TemplatePage from './_TemplatePage';
-import NotFoundPage from './NotFoundPage';
 
 const DevToolsPage = () => {
+  const { t } = useLingui();
   const showDevTools = useShowDevTools();
   if (!showDevTools) {
-    return <NotFoundPage />;
+    return <NotFound />;
   }
-  return <_TemplatePage name="Dev Tools">dev tools content</_TemplatePage>;
+  return <_TemplatePage name={t`Dev Tools`}>TODO</_TemplatePage>;
 };
 
 export default DevToolsPage;

@@ -1,5 +1,4 @@
-import { MAIN_CONTENT_ID } from '@/constants';
-import { IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonButtons, IonContent, IonHeader, IonMenuButton, IonTitle, IonToolbar } from '@ionic/react';
 import { ReactNode } from 'react';
 
 type TemplatePageProps = {
@@ -10,7 +9,7 @@ type TemplatePageProps = {
 
 const _TemplatePage = ({ name, children }: TemplatePageProps) => {
   return (
-    <IonPage id={MAIN_CONTENT_ID}>
+    <>
       <IonHeader>
         <IonToolbar>
           <IonButtons slot="start">
@@ -29,7 +28,7 @@ const _TemplatePage = ({ name, children }: TemplatePageProps) => {
 
         {children}
       </IonContent>
-    </IonPage>
+    </>
   );
 };
 
