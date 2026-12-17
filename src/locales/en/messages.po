@@ -7,6 +7,58 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/app/pages/TemplatePage.tsx:27
-msgid "Test Lingui"
-msgstr "Test Lingui"
+#: src/app/components/Menu.tsx:86
+msgid "A midi reader"
+msgstr "A midi reader"
+
+#: src/shared/modals/AreYouSureAlert.tsx:27
+msgid "Are you sure?"
+msgstr "Are you sure?"
+
+#: src/shared/modals/AreYouSureAlert.tsx:31
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/shared/modals/AreYouSureAlert.tsx:39
+msgid "Confirm"
+msgstr "Confirm"
+
+#: src/app/components/Menu.tsx:72
+#: src/app/pages/DevToolsPage.tsx:15
+msgid "Dev Tools"
+msgstr "Dev Tools"
+
+#: src/features/settings-ui/components/Settings.tsx:24
+msgid "Directory path"
+msgstr "Directory path"
+
+#: src/features/settings-ui/components/Settings.tsx:33
+msgid "No directory selected"
+msgstr "No directory selected"
+
+#: src/app/components/NotFound.tsx:4
+msgid "Not Found"
+msgstr "Not Found"
+
+#: src/app/components/Menu.tsx:41
+#: src/app/pages/ProjectsPage.tsx:8
+msgid "Projects"
+msgstr "Projects"
+
+#: src/app/components/Menu.tsx:65
+#: src/app/pages/TrashPage.tsx:8
+msgid "Recycle Bin"
+msgstr "Recycle Bin"
+
+#: src/features/settings-ui/components/Settings.tsx:40
+msgid "select"
+msgstr "select"
+
+#: src/app/components/Menu.tsx:46
+#: src/app/pages/SettingsPage.tsx:8
+msgid "Settings"
+msgstr "Settings"
+
+#: src/features/settings-ui/components/Settings.tsx:27
+msgid "The directory where you keep your recordings."
+msgstr "The directory where you keep your recordings."

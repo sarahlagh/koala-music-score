@@ -8,7 +8,7 @@ export function nukeStorage() {
 export function newTestFile(uri: string) {
   return {
     uri,
-    name: uri,
+    filename: uri,
     createdAt: 0,
     updatedAt: 0,
     extension: '.mid',

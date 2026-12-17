@@ -12,8 +12,7 @@ class MockWebKoalaFilesystemPlugin extends WebPlugin implements KoalaRecordingsP
     const files: FileResult[] = [
       {
         uri: 'sheback',
-        name: "She's Back",
-        extension: '.mid',
+        filename: "She's Back.mid",
         createdAt: new Date(2026, 1, 1).getTime(),
         updatedAt: new Date(2026, 12, 6).getTime(),
         size: 80,
@@ -21,8 +20,7 @@ class MockWebKoalaFilesystemPlugin extends WebPlugin implements KoalaRecordingsP
       },
       {
         uri: 'traitor',
-        name: 'Traitor',
-        extension: '.mid',
+        filename: 'Traitor.mid',
         createdAt: new Date(2026, 11, 5).getTime(),
         updatedAt: new Date(2026, 12, 17).getTime(),
         size: 9022,
@@ -30,8 +28,7 @@ class MockWebKoalaFilesystemPlugin extends WebPlugin implements KoalaRecordingsP
       },
       {
         uri: 'assailant',
-        name: 'The Assailant',
-        extension: '.mid',
+        filename: 'The Assailant.mid',
         createdAt: new Date(2026, 12, 1).getTime(),
         updatedAt: new Date(2026, 12, 16).getTime(),
         size: 9022,

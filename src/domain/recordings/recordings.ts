@@ -2,7 +2,10 @@ import { WithId } from '@/core/db/types';
 import { FileResult } from '@/core/infra/capacitor/koala-recordings-plugin/koala-recordings.plugin';
 import { CellSchema, Id } from 'tinybase/with-schemas';
 
-export type RecordingFileRow = FileResult;
+export type RecordingFileRow = Omit<FileResult, 'filename'> & {
+  name: string;
+  extension: string;
+};
 
 export const deletionTypes = ['app', 'fs'] as const;
 export type DeletionType = (typeof deletionTypes)[number];

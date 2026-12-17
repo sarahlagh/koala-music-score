@@ -1,4 +1,4 @@
-export const EXTENSIONS = ['.mid'];
+export const EXTENSIONS = ['.mid', '.MID'];
 
 export function hasSupportedExtension(filename: string) {
   const name = filename.toLowerCase();
@@ -6,7 +6,6 @@ export function hasSupportedExtension(filename: string) {
 }
 
 export function extractExtension(filename: string) {
-  const name = filename.toLowerCase();
-  const ext = EXTENSIONS.find((ext) => name.endsWith(ext)) || '';
-  return [name.replace(ext, ''), ext];
+  const ext = EXTENSIONS.find((ext) => filename.endsWith(ext)) || '';
+  return [filename.replace(ext, ''), ext.toLowerCase()];
 }

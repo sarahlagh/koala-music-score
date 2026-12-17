@@ -9,8 +9,7 @@ import { moveProject, newTestFile } from '@@/_setup/test.utils';
 const _testFiles: FileResult[] = [
   {
     uri: 'sheback',
-    name: "She's Back",
-    extension: '.mid',
+    filename: "She's Back.mid",
     createdAt: new Date(2026, 1, 1).getTime(),
     updatedAt: new Date(2026, 12, 6).getTime(),
     size: 80,
@@ -18,8 +17,7 @@ const _testFiles: FileResult[] = [
   },
   {
     uri: 'traitor',
-    name: 'Traitor',
-    extension: '.mid',
+    filename: 'Traitor.mid',
     createdAt: new Date(2026, 11, 5).getTime(),
     updatedAt: new Date(2026, 12, 17).getTime(),
     size: 9022,
@@ -27,8 +25,7 @@ const _testFiles: FileResult[] = [
   },
   {
     uri: 'burden',
-    name: 'The Burden of Responsibility',
-    extension: '.mid',
+    filename: 'The Burden of Responsibility.mid',
     createdAt: new Date(2026, 8, 21).getTime(),
     updatedAt: new Date(2026, 12, 12).getTime(),
     size: 16,
@@ -54,13 +51,48 @@ describe('recordings service', () => {
     const previous = recordingsService.list();
 
     // add one
-    const newFile = newTestFile('newTest');
+    const newFile = newTestFile('newTest.0.mid');
     testFiles.push(newFile);
     recordingsService.upsert(testFiles);
 
     const newList = recordingsService.list();
     expect(newList).toHaveLength(_testFiles.length + 1);
-    expect(newList).toEqual([...previous, { ...newFile, id: 'newTest', projectId: DEFAULT_PROJECT_ID }]);
+    delete (newFile as any).filename;
+    expect(newList).toEqual([
+      ...previous,
+      {
+        ...newFile,
+        name: 'newTest.0',
+        extension: '.mid',
+        id: 'newTest.0.mid',
+        projectId: DEFAULT_PROJECT_ID,
+      },
+    ]);
+  });
+
+  test('should handle uppercase extensions', () => {
+    const testFiles = getTestFiles();
+    recordingsService.upsert(testFiles);
+    const previous = recordingsService.list();
+
+    // add one
+    const newFile = newTestFile('newTest.0.MID');
+    testFiles.push(newFile);
+    recordingsService.upsert(testFiles);
+
+    const newList = recordingsService.list();
+    expect(newList).toHaveLength(_testFiles.length + 1);
+    delete (newFile as any).filename;
+    expect(newList).toEqual([
+      ...previous,
+      {
+        ...newFile,
+        name: 'newTest.0',
+        extension: '.mid',
+        id: 'newTest.0.MID',
+        projectId: DEFAULT_PROJECT_ID,
+      },
+    ]);
   });
 
   test('should detect deleted files and soft-delete them', () => {
@@ -73,7 +105,7 @@ describe('recordings service', () => {
     recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
-    const idx = recordings.findIndex((r) => deletedFile.name === r.name);
+    const idx = recordings.findIndex((r) => deletedFile.uri === r.uri);
     expect(recordings).toHaveLength(_testFiles.length);
     expect(idx).toBeGreaterThanOrEqual(0);
     expect(recordings[idx]).toBeDefined();
@@ -92,7 +124,7 @@ describe('recordings service', () => {
     recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
-    const idx = recordings.findIndex((r) => testFiles[0].name === r.name);
+    const idx = recordings.findIndex((r) => testFiles[0].uri === r.uri);
     expect(recordings).toHaveLength(_testFiles.length);
     expect(idx).toBeGreaterThanOrEqual(0);
     expect(recordings[idx]).toBeDefined();
@@ -111,8 +143,8 @@ describe('recordings service', () => {
 
     // update one
     const oldUri = testFiles[0].uri;
-    testFiles[0].extension = 'moved';
-    testFiles[0].uri = 'moved';
+    testFiles[0].filename = testFiles[0].filename.replace('mid', 'moved');
+    testFiles[0].uri = testFiles[0].filename;
     recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
@@ -132,8 +164,8 @@ describe('recordings service', () => {
 
     // update one
     const oldUri = testFiles[0].uri;
-    testFiles[0].name = 'moved';
-    testFiles[0].uri = 'moved';
+    testFiles[0].filename = 'moved.mid';
+    testFiles[0].uri = testFiles[0].filename;
     recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
@@ -144,6 +176,52 @@ describe('recordings service', () => {
     expect(idxNew).toBeGreaterThanOrEqual(0);
     // user-defined metadata didn't change
     expect(recordings[idxNew].projectId).toBe('1');
+  });
+
+  test('should detect when previously deleted files are put back', () => {
+    const testFiles = getTestFiles();
+    moveProject(testFiles[0].uri, '1');
+    recordingsService.upsert(testFiles);
+
+    // delete one
+    const deletedFile = testFiles.splice(0, 1)[0];
+    recordingsService.upsert(testFiles);
+
+    // put it back
+    testFiles.push(deletedFile);
+    recordingsService.upsert(testFiles);
+
+    const recordings = recordingsService.list();
+    const idx = recordings.findIndex((r) => deletedFile.uri === r.uri);
+    expect(recordings).toHaveLength(_testFiles.length);
+    expect(idx).toBeGreaterThanOrEqual(0);
+    expect(recordings[idx]).toBeDefined();
+    expect(recordings[idx].projectId).toBe('1');
+    expect(recordings[idx].deletedBy).toBeUndefined();
+  });
+
+  test('should detect when previously deleted files are put back under new name', () => {
+    const testFiles = getTestFiles();
+    moveProject(testFiles[0].uri, '1');
+    recordingsService.upsert(testFiles);
+
+    // delete one
+    const deletedFile = testFiles.splice(0, 1)[0];
+    recordingsService.upsert(testFiles);
+
+    // put it back
+    deletedFile.uri = 'sneaky';
+    deletedFile.filename = 'sneaky.mid';
+    testFiles.push(deletedFile);
+    recordingsService.upsert(testFiles);
+
+    const recordings = recordingsService.list();
+    const idx = recordings.findIndex((r) => deletedFile.uri === r.uri);
+    expect(recordings).toHaveLength(_testFiles.length);
+    expect(idx).toBeGreaterThanOrEqual(0);
+    expect(recordings[idx]).toBeDefined();
+    expect(recordings[idx].projectId).toBe('1');
+    expect(recordings[idx].deletedBy).toBeUndefined();
   });
 
   test('hard delete clears all tables', () => {

@@ -3,6 +3,7 @@ import { store } from '@/core/db/store';
 import { StoreTables } from '@/core/db/store-constants';
 import { FileResult } from '@/core/infra/capacitor/koala-recordings-plugin/koala-recordings.plugin';
 import { Id } from 'tinybase/with-schemas';
+import { extractExtension } from './extensions';
 import { DeletionType, Recording } from './recordings';
 
 const R = StoreTables.Recordings;
@@ -36,10 +37,12 @@ class RecordingsService {
           // try to detect duplicate / result of move?
           oldRowId = this.findDuplicate(existing, f);
         }
-        store.setRow(R, rowId, f);
+        const [name, extension] = extractExtension(f.filename);
+        store.setRow(R, rowId, { ...f, name, extension });
 
         if (oldRowId && store.hasRow(M, oldRowId)) {
           const oldMeta = store.getRow(M, oldRowId);
+          delete oldMeta.deletedBy;
           store.setRow(M, rowId, oldMeta);
           this.hardDelete(oldRowId);
           leftoverIds.delete(oldRowId);
@@ -47,8 +50,9 @@ class RecordingsService {
           store.setRow(M, rowId, {
             projectId: DEFAULT_PROJECT_ID,
           });
+        } else if (store.hasCell(M, rowId, 'deletedBy')) {
+          store.delCell(M, rowId, 'deletedBy');
         }
-
         leftoverIds.delete(rowId);
       });
 

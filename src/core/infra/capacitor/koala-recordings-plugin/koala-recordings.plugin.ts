@@ -1,8 +1,7 @@
 import { registerPlugin } from '@capacitor/core';
 
 export type FileResult = {
-  name: string;
-  extension: string;
+  filename: string;
   uri: string;
   createdAt: number;
   updatedAt: number;
@@ -15,12 +14,12 @@ export type PluginResult = {
 };
 
 export interface KoalaRecordingsPlugin {
-  selectDir(data: { force?: boolean }): Promise<{ path: string | null }>;
+  selectDir(): Promise<{ path: string | null }>;
 
-  getFlatRecordingsList(): Promise<{ files: FileResult[] }>;
+  getFlatRecordingsList(data: { path: string; allowedExtensions: string[] }): Promise<{ files: FileResult[] }>;
 }
 
-const KoalaRecordingsManager = registerPlugin<KoalaRecordingsPlugin>('KoalaFilesystem', {
+const KoalaRecordingsManager = registerPlugin<KoalaRecordingsPlugin>('KoalaRecordingsManager', {
   web: import('./koala-recordings.web.plugin').then((m) => new m.default()),
   tauri: import('./koala-recordings.tauri.plugin').then((m) => new m.default()),
 });
