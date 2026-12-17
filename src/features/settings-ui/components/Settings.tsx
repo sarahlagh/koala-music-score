@@ -1,4 +1,4 @@
-import { recordingsService } from '@/domain/recordings/recordings.service';
+import { recordingFilesService } from '@/domain/recordings/recording-files.service';
 import useSetting from '@/shared/hooks/useSetting';
 import {
   IonButton,
@@ -34,7 +34,7 @@ const Settings = () => {
             <IonButton
               slot="end"
               onClick={async () => {
-                await recordingsService.selectNewDir();
+                await recordingFilesService.selectNewDir();
               }}
             >
               <Trans>select</Trans>

@@ -1,4 +1,4 @@
-import { recordingsService } from '@/domain/recordings/recordings.service';
+import { recordingFilesService } from '@/domain/recordings/recording-files.service';
 import { AnyData } from '../db/types';
 import { appLog } from '../logs/logs.service';
 
@@ -22,7 +22,7 @@ class TaskRegistry {
     //   this.register(TaskNames.NATIVE_STORE_SAVE, () => triggerNativeSave());
     // }
 
-    this.register(TaskNames.NATIVE_FETCH_RECORDINGS, () => recordingsService.fetch());
+    this.register(TaskNames.NATIVE_FETCH_RECORDINGS, () => recordingFilesService.fetch());
 
     this.register(TaskNames.LOG_GC, () => {
       appLog.gc();

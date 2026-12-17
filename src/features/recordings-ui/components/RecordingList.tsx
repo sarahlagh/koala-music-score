@@ -1,6 +1,6 @@
 import { APPICONS } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
-import { recordingsService } from '@/domain/recordings/recordings.service';
+import { recordingFilesService } from '@/domain/recordings/recording-files.service';
 import IconLoadingButton from '@/shared/components/IconLoadingButton';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import { IonContent, IonFooter, IonList, IonToolbar } from '@ionic/react';
@@ -21,7 +21,7 @@ const RecordingList = () => {
       </IonContent>
       <IonFooter>
         <IonToolbar>
-          <IconLoadingButton icon={APPICONS.refresh} slot={'end'} onClick={() => recordingsService.asyncFetch()} />
+          <IconLoadingButton icon={APPICONS.refresh} slot={'end'} onClick={() => recordingFilesService.asyncFetch()} />
         </IonToolbar>
       </IonFooter>
     </>

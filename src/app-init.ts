@@ -1,6 +1,6 @@
 import { startDbListeners } from './core/db/store-listeners';
 import { schedule } from './core/tasks/scheduler.service';
-import { recordingsService } from './domain/recordings/recordings.service';
+import { recordingFilesService } from './domain/recordings/recording-files.service';
 
 export function appInit() {
   console.debug('[app-init] app starting...');
@@ -12,7 +12,7 @@ export function appInit() {
     });
   }
   // always run fetch at start
-  recordingsService.runFetchNow();
+  recordingFilesService.fetchNow();
 
   startDbListeners();
 }
