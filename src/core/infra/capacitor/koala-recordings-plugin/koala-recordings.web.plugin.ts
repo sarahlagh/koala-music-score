@@ -28,6 +28,15 @@ class MockWebKoalaFilesystemPlugin extends WebPlugin implements KoalaRecordingsP
         size: 9022,
         hash: '4897',
       },
+      {
+        uri: 'assailant',
+        name: 'The Assailant',
+        extension: '.mid',
+        createdAt: new Date(2026, 12, 1).getTime(),
+        updatedAt: new Date(2026, 12, 16).getTime(),
+        size: 9022,
+        hash: '4897',
+      },
     ];
 
     return { files };

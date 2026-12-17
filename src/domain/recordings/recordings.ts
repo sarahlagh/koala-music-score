@@ -4,6 +4,9 @@ import { CellSchema, Id } from 'tinybase/with-schemas';
 
 export type RecordingFileRow = FileResult;
 
+export const deletionTypes = ['app', 'fs'] as const;
+export type DeletionType = (typeof deletionTypes)[number];
+
 export const recordingsSchema = {
   name: { type: 'string', required: true },
   extension: { type: 'string', required: true },
@@ -16,14 +19,14 @@ export const recordingsSchema = {
 
 export type RecordingMetadataRow = {
   projectId: Id;
-  deleted: boolean;
+  deletedBy?: 'app' | 'fs';
 };
 
 export const recordingsMetadataSchema = {
   projectId: { type: 'string', required: true },
-  deleted: { type: 'boolean', default: false },
+  deletedBy: { enum: deletionTypes },
 } as const satisfies Record<keyof RecordingMetadataRow, CellSchema>;
 
 export type Recording = WithId<RecordingFileRow & RecordingMetadataRow>;
 
-export type RecordingResult = WithId<Pick<Recording, 'name' | 'createdAt' | 'updatedAt' | 'deleted'>>;
+export type RecordingResult = WithId<Pick<Recording, 'name' | 'createdAt' | 'updatedAt'>>;

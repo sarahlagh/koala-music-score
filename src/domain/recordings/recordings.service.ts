@@ -3,7 +3,7 @@ import { store } from '@/core/db/store';
 import { StoreTables } from '@/core/db/store-constants';
 import { FileResult } from '@/core/infra/capacitor/koala-recordings-plugin/koala-recordings.plugin';
 import { Id } from 'tinybase/with-schemas';
-import { Recording } from './recordings';
+import { DeletionType, Recording } from './recordings';
 
 const R = StoreTables.Recordings;
 const M = StoreTables.RecordingsMetadata;
@@ -34,7 +34,7 @@ class RecordingsService {
         let oldRowId: string | undefined = undefined;
         if (!store.hasRow(R, rowId)) {
           // try to detect duplicate / result of move?
-          oldRowId = existing.find((r) => r.hash === f.hash && r.size === f.size && r.createdAt === f.createdAt)?.id;
+          oldRowId = this.findDuplicate(existing, f);
         }
         store.setRow(R, rowId, f);
 
@@ -54,14 +54,14 @@ class RecordingsService {
 
       if (leftoverIds.size > 0) {
         leftoverIds.forEach((rowId) => {
-          this.softDelete(rowId);
+          this.softDelete(rowId, 'fs');
         });
       }
     });
   }
 
-  softDelete(rowId: Id) {
-    store.setCell(M, rowId, 'deleted', true);
+  softDelete(rowId: Id, by: DeletionType) {
+    store.setCell(M, rowId, 'deletedBy', by);
   }
 
   hardDelete(rowId: Id) {
@@ -69,6 +69,10 @@ class RecordingsService {
       store.delRow(R, rowId);
       store.delRow(M, rowId);
     });
+  }
+
+  private findDuplicate(existing: Recording[], f: FileResult) {
+    return existing.find((r) => r.hash === f.hash && r.size === f.size && r.createdAt === f.createdAt)?.id;
   }
 }
 

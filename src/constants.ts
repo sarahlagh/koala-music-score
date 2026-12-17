@@ -7,6 +7,7 @@ import {
   playOutline,
   refresh,
   settingsSharp,
+  trashOutline,
 } from 'ionicons/icons';
 
 export const MAIN_CONTENT_ID = 'main';
@@ -17,10 +18,12 @@ export const DEFAULT_PROJECT_ID = '0';
 export const APPICONS = {
   home: home,
   collectionPage: folderSharp,
+  trashPage: trashOutline,
   settingsPage: settingsSharp,
   devToolsPage: constructSharp,
   themeLight: moonOutline,
   themeDark: moonSharp,
   refresh: refresh,
   play: playOutline,
+  delete: trashOutline,
 };

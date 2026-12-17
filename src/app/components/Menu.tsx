@@ -19,6 +19,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { APPICONS } from '@/constants';
 import { appConfig } from '@/core/config';
 import { settings } from '@/core/settings/settings.service';
+import { useIsTrashEmpty } from '@/features/trash-ui';
 import CatchClickLabel from '@/shared/components/CatchClickLabel';
 import useSetting from '@/shared/hooks/useSetting';
 import { MessageDescriptor } from '@lingui/core';
@@ -26,7 +27,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useMemo } from 'react';
 import useAppInfo from '../hooks/useAppInfo';
 import useShowDevTools from '../hooks/useShowDevTools';
-import { DEV_TOOLS_ROUTE, PROJECTS_ROUTE, SETTINGS_ROUTE } from '../routes';
+import { DEV_TOOLS_ROUTE, PROJECTS_ROUTE, SETTINGS_ROUTE, TRASH_ROUTE } from '../routes';
 import './Menu.css';
 
 interface AppPage {
@@ -54,10 +55,18 @@ const Menu: React.FC = () => {
   const theme = useSetting('theme');
   const appInfo = useAppInfo();
   const showDevTools = useShowDevTools();
+  const isTrashEmpty = useIsTrashEmpty();
   const { i18n } = useLingui();
 
   const finalAppPages = useMemo(() => {
     const pages = [...appPages];
+    if (!isTrashEmpty) {
+      pages.push({
+        title: msg`Recycle Bin`,
+        url: TRASH_ROUTE,
+        icon: APPICONS.trashPage,
+      });
+    }
     if (showDevTools) {
       pages.push({
         title: msg`Dev Tools`,
@@ -66,7 +75,7 @@ const Menu: React.FC = () => {
       });
     }
     return pages;
-  }, [showDevTools]);
+  }, [showDevTools, isTrashEmpty]);
 
   return (
     <IonMenu contentId="main" type="overlay">

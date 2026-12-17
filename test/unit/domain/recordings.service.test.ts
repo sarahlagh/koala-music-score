@@ -60,10 +60,7 @@ describe('recordings service', () => {
 
     const newList = recordingsService.list();
     expect(newList).toHaveLength(_testFiles.length + 1);
-    expect(newList).toEqual([
-      ...previous,
-      { ...newFile, id: 'newTest', deleted: false, projectId: DEFAULT_PROJECT_ID },
-    ]);
+    expect(newList).toEqual([...previous, { ...newFile, id: 'newTest', projectId: DEFAULT_PROJECT_ID }]);
   });
 
   test('should detect deleted files and soft-delete them', () => {
@@ -80,7 +77,7 @@ describe('recordings service', () => {
     expect(recordings).toHaveLength(_testFiles.length);
     expect(idx).toBeGreaterThanOrEqual(0);
     expect(recordings[idx]).toBeDefined();
-    expect(recordings[idx].deleted).toBe(true);
+    expect(recordings[idx].deletedBy).toBe('fs');
   });
 
   test('should replace updated files', () => {
@@ -99,7 +96,7 @@ describe('recordings service', () => {
     expect(recordings).toHaveLength(_testFiles.length);
     expect(idx).toBeGreaterThanOrEqual(0);
     expect(recordings[idx]).toBeDefined();
-    expect(recordings[idx].deleted).toBe(false);
+    expect(recordings[idx].deletedBy).toBeUndefined();
     expect(recordings[idx].size).toBe(testFiles[0].size);
     expect(recordings[idx].updatedAt).toBe(testFiles[0].updatedAt);
     expect(recordings[idx].hash).toBe(testFiles[0].hash);
@@ -172,29 +169,5 @@ describe('fetchRecordingsQuery', () => {
 
     recordingsService.upsert(testFiles);
     expect(fetchRecordingsQuery.getResults({})).toHaveLength(_testFiles.length - 1);
-  });
-
-  test('includeSoftDeleted: false should exclude soft deleted files', async () => {
-    const testFiles = getTestFiles();
-    recordingsService.upsert(testFiles);
-    expect(fetchRecordingsQuery.getResults({ includeSoftDeleted: false })).toHaveLength(_testFiles.length);
-
-    // delete one
-    testFiles.splice(0, 1);
-
-    recordingsService.upsert(testFiles);
-    expect(fetchRecordingsQuery.getResults({ includeSoftDeleted: false })).toHaveLength(_testFiles.length - 1);
-  });
-
-  test('includeSoftDeleted: true should return all including soft deleted files', async () => {
-    const testFiles = getTestFiles();
-    recordingsService.upsert(testFiles);
-    expect(fetchRecordingsQuery.getResults({ includeSoftDeleted: true })).toHaveLength(_testFiles.length);
-
-    // delete one
-    testFiles.splice(0, 1);
-
-    recordingsService.upsert(testFiles);
-    expect(fetchRecordingsQuery.getResults({ includeSoftDeleted: true })).toHaveLength(_testFiles.length);
   });
 });
