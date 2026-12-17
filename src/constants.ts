@@ -11,6 +11,8 @@ import {
 
 export const MAIN_CONTENT_ID = 'main';
 
+export const DEFAULT_PROJECT_ID = '0';
+
 // icons
 export const APPICONS = {
   home: home,

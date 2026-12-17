@@ -16,10 +16,14 @@ export const recordingsSchema = {
 
 export type RecordingMetadataRow = {
   projectId: Id;
+  deleted: boolean;
 };
 
 export const recordingsMetadataSchema = {
   projectId: { type: 'string', required: true },
+  deleted: { type: 'boolean', default: false },
 } as const satisfies Record<keyof RecordingMetadataRow, CellSchema>;
 
-export type RecordingResult = WithId<Pick<RecordingFileRow, 'name' | 'createdAt' | 'updatedAt'>>;
+export type Recording = WithId<RecordingFileRow & RecordingMetadataRow>;
+
+export type RecordingResult = WithId<Pick<Recording, 'name' | 'createdAt' | 'updatedAt' | 'deleted'>>;
