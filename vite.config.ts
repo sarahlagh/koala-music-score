@@ -1,11 +1,13 @@
 import { lingui } from '@lingui/vite-plugin';
 import babel from '@rolldown/plugin-babel';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
+import { playwright } from '@vitest/browser-playwright';
 import path from 'path';
-import { defineConfig } from 'vitest/config';
+import { visualizer } from 'rollup-plugin-visualizer';
+import { defineConfig, mergeConfig, defineConfig as vitestDefineConfig } from 'vitest/config';
 
 // https://vitejs.dev/config/
-export default defineConfig({
+const viteConfig = defineConfig({
   server: {
     watch: {
       ignored: ['**/src-tauri/**'],
@@ -37,10 +39,63 @@ export default defineConfig({
       presets: [reactCompilerPreset()],
     }),
   ],
+});
+
+if (process.env.ANALYZE) {
+  viteConfig.plugins?.push(
+    visualizer({
+      filename: 'dist/stats.html',
+      gzipSize: true,
+      open: true,
+    }),
+  );
+}
+
+const vitestConfig = vitestDefineConfig({
   test: {
-    environment: 'jsdom',
-    setupFiles: './test/setupTests.ts',
-    // Playwright e2e specs live in e2e/.
-    include: ['test/**/*.test.{ts,tsx}'],
+    reporters: process.env.GITHUB_ACTIONS ? ['github-actions'] : ['default', 'html'],
+    coverage: {
+      enabled: true,
+      reporter: ['json', 'lcov'],
+      exclude: [
+        'test/**',
+        'src/core/infra/capacitor/**',
+        'src/core/infra/polyfills/**',
+        'src/core/logs/**',
+        'src/dev/**',
+        'src/locales/**',
+      ],
+    },
+    env: {
+      TEST: 'true',
+    },
+    globalSetup: ['./test/_setup/globalSetup.ts'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['test/unit/**/*.{test,spec}.{ts,tsx}'],
+          globals: true,
+          environment: 'jsdom',
+          setupFiles: ['./test/unit/setupTests.ts'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'browser',
+          include: ['test/browser/**/*.{test,spec}.{ts,tsx}'],
+          setupFiles: ['./test/browser/setupTests.ts'],
+          browser: {
+            enabled: true,
+            provider: playwright(),
+            instances: [{ browser: 'chromium' }],
+          },
+        },
+      },
+    ],
   },
 });
+
+export default mergeConfig(viteConfig, vitestConfig);

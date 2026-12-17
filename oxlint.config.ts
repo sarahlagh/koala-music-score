@@ -13,6 +13,7 @@ export default defineConfig({
     'test-results/**',
     'blob-report/**',
     'src/locales/**',
+    'src-tauri/**',
   ],
 
   rules: {
@@ -50,4 +51,14 @@ export default defineConfig({
       },
     ],
   },
+
+  overrides: [
+    {
+      files: ['test/**'],
+      rules: {
+        '@typescript-eslint/no-explicit-any': 'off',
+        'no-restricted-imports': 'off',
+      },
+    },
+  ],
 });

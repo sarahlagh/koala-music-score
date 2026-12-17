@@ -30,6 +30,12 @@ yarn-error.log*
 # Optional eslint cache
 .eslintcache
 
+# vitest report
+html
+.vitest/
+.vitest-attachments/
+**/__screenshots__/
+
 # Playwright
 /test-results/
 /playwright-report/
