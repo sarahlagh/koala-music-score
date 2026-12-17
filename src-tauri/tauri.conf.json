@@ -6,8 +6,8 @@
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173/",
-    "beforeDevCommand": "yarn dev",
-    "beforeBuildCommand": "yarn build:prod"
+    "beforeDevCommand": "npm run dev:tauri",
+    "beforeBuildCommand": "npm run build:tauri"
   },
   "app": {
     "windows": [

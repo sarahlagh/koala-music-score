@@ -4,7 +4,7 @@ class AppConfig implements ImportMetaEnv {
   DEFAULT_LANG = 'en';
   SCHEDULER_INTERVAL = 1000;
   DEV_ENABLE_TINYBASE_INSPECTOR = false;
-  DEV_OVERRIDE_PLATFORM?: 'web' | 'android' | 'electron';
+  PLATFORM?: 'web' | 'android' | 'tauri';
 
   constructor(metaEnv: ImportMetaEnv) {
     // transform VITE_ env from .env file

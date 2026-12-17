@@ -8,6 +8,8 @@
   ],
   "scripts": {
     "dev": "vite",
+    "dev:tauri": "vite --mode tauri --host 0.0.0.0",
+    "build:tauri": "vite build --mode tauri",
     "typecheck": "tsc --noEmit",
     "build": "tsc && vite build",
     "build:prod": "ionic build --prod",

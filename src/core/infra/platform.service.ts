@@ -14,8 +14,8 @@ class PlatformService {
     return this.getPlatform() === 'web';
   }
 
-  public isElectron() {
-    return this.getPlatform() === 'electron';
+  public isTauri() {
+    return this.getPlatform() === 'tauri';
   }
 
   public isRelease() {
@@ -23,7 +23,7 @@ class PlatformService {
   }
 
   public getPlatform() {
-    return appConfig.DEV_OVERRIDE_PLATFORM ? appConfig.DEV_OVERRIDE_PLATFORM : Capacitor.getPlatform();
+    return appConfig.PLATFORM ? appConfig.PLATFORM : Capacitor.getPlatform();
   }
 
   public hasNativeSupport() {
