@@ -1,3 +1,5 @@
+import '@/core/infra/capacitor/tauri-platform';
+
 import { appConfig } from '@/core/config';
 import { Capacitor } from '@capacitor/core';
 
@@ -23,7 +25,7 @@ class PlatformService {
   }
 
   public getPlatform() {
-    return appConfig.PLATFORM ? appConfig.PLATFORM : Capacitor.getPlatform();
+    return Capacitor.getPlatform();
   }
 
   public hasNativeSupport() {

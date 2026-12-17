@@ -10,6 +10,15 @@ import { plt } from './core/infra/platform.service';
 i18n.load(appConfig.DEFAULT_LANG, enMessages);
 i18n.activate(appConfig.DEFAULT_LANG);
 
+declare global {
+  interface Window {
+    CapacitorCustomPlatform?: {
+      name: string;
+      plugins?: Record<string, unknown>;
+    };
+  }
+}
+
 /* need to import plt before App */
 console.log('detected platform', plt.getPlatform());
 
