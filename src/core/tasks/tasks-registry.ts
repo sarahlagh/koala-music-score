@@ -1,7 +1,5 @@
 import { recordingsService } from '@/domain/recordings/recordings.service';
-import { triggerNativeSave } from '../db/native/trigger-native-save';
 import { AnyData } from '../db/types';
-import { plt } from '../infra/platform.service';
 import { appLog } from '../logs/logs.service';
 
 export enum TaskNames {
@@ -20,9 +18,9 @@ class TaskRegistry {
   private registry = new Map<string, RegistryEntry>();
 
   public init() {
-    if (plt.hasNativeSupport()) {
-      this.register(TaskNames.NATIVE_STORE_SAVE, () => triggerNativeSave());
-    }
+    // if (plt.hasNativeSupport()) {
+    //   this.register(TaskNames.NATIVE_STORE_SAVE, () => triggerNativeSave());
+    // }
 
     this.register(TaskNames.NATIVE_FETCH_RECORDINGS, () => recordingsService.fetch());
 

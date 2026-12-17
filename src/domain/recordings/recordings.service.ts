@@ -1,6 +1,8 @@
 import { store } from '@/core/db/store';
 import { StoreTables } from '@/core/db/store-constants';
-import KoalaFilesystem, { FileResult } from '@/core/infra/capacitor/koala-filesystem.plugin';
+import KoalaRecordingsManager, {
+  FileResult,
+} from '@/core/infra/capacitor/koala-recordings-plugin/koala-recordings.plugin';
 
 const R = StoreTables.Recordings;
 
@@ -16,7 +18,7 @@ class RecordingsService {
 
   async asyncFetch() {
     console.log('[fs] updating recording cache');
-    const res = await KoalaFilesystem.getFlatRecordingsList();
+    const res = await KoalaRecordingsManager.getFlatRecordingsList();
     this.upsert(res.files);
     console.log('[fs] done');
   }

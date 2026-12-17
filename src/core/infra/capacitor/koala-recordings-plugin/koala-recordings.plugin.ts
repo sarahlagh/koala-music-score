@@ -14,15 +14,15 @@ export type PluginResult = {
   status: boolean;
 };
 
-export interface KoalaFilesystemPlugin {
+export interface KoalaRecordingsPlugin {
   selectDir(): Promise<{ path: string | null }>;
 
   getFlatRecordingsList(): Promise<{ files: FileResult[] }>;
 }
 
-const KoalaFilesystem = registerPlugin<KoalaFilesystemPlugin>('KoalaFilesystem', {
-  web: import('./koala-filesystem.web.plugin').then((m) => new m.default()),
-  tauri: import('./koala-filesystem.tauri.plugin').then((m) => new m.default()),
+const KoalaRecordingsManager = registerPlugin<KoalaRecordingsPlugin>('KoalaFilesystem', {
+  web: import('./koala-recordings.web.plugin').then((m) => new m.default()),
+  tauri: import('./koala-recordings.tauri.plugin').then((m) => new m.default()),
 });
 
-export default KoalaFilesystem;
+export default KoalaRecordingsManager;

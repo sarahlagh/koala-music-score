@@ -1,7 +1,7 @@
 import { WebPlugin } from '@capacitor/core';
-import { FileResult, KoalaFilesystemPlugin } from './koala-filesystem.plugin';
+import { FileResult, KoalaRecordingsPlugin } from './koala-recordings.plugin';
 
-class MockWebKoalaFilesystemPlugin extends WebPlugin implements KoalaFilesystemPlugin {
+class MockWebKoalaFilesystemPlugin extends WebPlugin implements KoalaRecordingsPlugin {
   async selectDir() {
     return {
       path: localStorage.getItem('rootUri'),

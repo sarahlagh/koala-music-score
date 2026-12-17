@@ -49,15 +49,8 @@ export interface BetterFilesystemPlugin {
   }): Promise<{ success: boolean }>;
 }
 
-export class WebBetterFilesystem
-  extends WebPlugin
-  implements BetterFilesystemPlugin
-{
-  async exportToFile(data: {
-    fileName: string;
-    mimeType: string;
-    content: string | Uint8Array<ArrayBufferLike>;
-  }) {
+export class WebBetterFilesystem extends WebPlugin implements BetterFilesystemPlugin {
+  async exportToFile(data: { fileName: string; mimeType: string; content: string | Uint8Array<ArrayBufferLike> }) {
     const blob = new Blob([data.content as BlobPart], { type: data.mimeType });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -95,93 +88,8 @@ export class WebBetterFilesystem
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const electronAPI = (window as any).electronAPI;
-
-export class ElectronBetterFilesystem
-  extends WebBetterFilesystem
-  implements BetterFilesystemPlugin
-{
-  async exportToFile(data: {
-    fileName: string;
-    mimeType: string;
-    content: string | Uint8Array<ArrayBufferLike>;
-    requestFilePicker?: boolean;
-    appDir?: string;
-    overwrite?: boolean;
-  }) {
-    if (data.requestFilePicker !== false) {
-      return super.exportToFile(data);
-    }
-    // TODO: overwrite, appDir, binary as base64
-    try {
-      await electronAPI.writeFile(data.fileName, data.content);
-      return { success: true };
-    } catch (e) {
-      console.error('error writing to file', e);
-      return { success: false };
-    }
-  }
-
-  async readFile(data: {
-    fileName: string;
-    appDir: string;
-    streamId?: number;
-  }): Promise<{
-    content: string | null;
-    eof: boolean;
-    streamId?: number;
-  }> {
-    // TODO appDir, handle binary file
-    try {
-      const content = await electronAPI.readFile(data.fileName);
-      return {
-        content,
-        eof: true
-      };
-    } catch (e) {
-      console.error('error reading file', e);
-      return { content: null, eof: true };
-    }
-  }
-
-  async renameFile(data: {
-    fileName: string;
-    newFileName: string;
-    appDir: string;
-    // overwrite?: boolean;
-  }): Promise<{
-    success: boolean;
-  }> {
-    try {
-      // TODO appDir, overwrite
-      electronAPI.renameFile(data.fileName, data.newFileName);
-      return { success: true };
-    } catch (e) {
-      console.error('error renaming file', e);
-      return { success: false };
-    }
-  }
-
-  async deleteFile(data: { fileName: string; appDir: string }): Promise<{
-    success: boolean;
-  }> {
-    try {
-      electronAPI.deleteFile(data.fileName, data.appDir);
-      return { success: true };
-    } catch (e) {
-      console.error('error deleting file', e);
-      return { success: false };
-    }
-  }
-}
-
-const BetterFilesystem = registerPlugin<BetterFilesystemPlugin>(
-  'BetterFilesystem',
-  {
-    web: () => new WebBetterFilesystem(),
-    electron: () => new ElectronBetterFilesystem()
-  }
-);
+const BetterFilesystem = registerPlugin<BetterFilesystemPlugin>('BetterFilesystem', {
+  web: import('./better-filesystem.web.plugin').then((m) => new m.default()),
+});
 
 export default BetterFilesystem;

@@ -4,7 +4,7 @@ import { WebPlugin } from '@capacitor/core';
 import { join } from '@tauri-apps/api/path';
 import { open } from '@tauri-apps/plugin-dialog';
 import { readDir, readFile, stat } from '@tauri-apps/plugin-fs';
-import { FileResult, KoalaFilesystemPlugin } from './koala-filesystem.plugin';
+import { FileResult, KoalaRecordingsPlugin } from './koala-recordings.plugin';
 
 async function hashFile(path: string): Promise<string> {
   const contents = await readFile(path);
@@ -14,7 +14,7 @@ async function hashFile(path: string): Promise<string> {
     .join('');
 }
 
-class TauriKoalaFilesystemPlugin extends WebPlugin implements KoalaFilesystemPlugin {
+class TauriKoalaRecordingsPlugin extends WebPlugin implements KoalaRecordingsPlugin {
   async selectDir() {
     let selectedPath = settings.get('selectedDirectory') || null;
     if (!selectedPath) {
@@ -64,4 +64,4 @@ class TauriKoalaFilesystemPlugin extends WebPlugin implements KoalaFilesystemPlu
   }
 }
 
-export default TauriKoalaFilesystemPlugin;
+export default TauriKoalaRecordingsPlugin;

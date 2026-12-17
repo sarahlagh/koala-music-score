@@ -1,5 +1,5 @@
 import { appConfig } from '@/core/config';
-import BetterFilesystem from '@/core/infra/capacitor/better-filesystem.plugin';
+import BetterFilesystem from '@/core/infra/capacitor/better-filesystem-plugin/better-filesystem.plugin';
 import { plt } from '@/core/infra/platform.service';
 
 type OptionsBag = {

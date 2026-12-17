@@ -1,5 +1,5 @@
 import { WithId } from '@/core/db/types';
-import { FileResult } from '@/core/infra/capacitor/koala-filesystem.plugin';
+import { FileResult } from '@/core/infra/capacitor/koala-recordings-plugin/koala-recordings.plugin';
 import { CellSchema, Id } from 'tinybase/with-schemas';
 
 export type RecordingFileRow = FileResult;
