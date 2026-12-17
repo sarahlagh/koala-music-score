@@ -6,6 +6,11 @@ import { defineConfig } from 'vitest/config';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  server: {
+    watch: {
+      ignored: ['**/src-tauri/**'],
+    },
+  },
   optimizeDeps: {
     esbuildOptions: {
       target: 'esnext',
