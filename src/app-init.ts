@@ -1,6 +1,6 @@
 import { startDbListeners } from './core/db/store-listeners';
 import { schedule } from './core/tasks/scheduler.service';
-import { TaskNames } from './core/tasks/tasks-registry';
+import { recordingsService } from './domain/recordings/recordings.service';
 
 export function appInit() {
   console.debug('[app-init] app starting...');
@@ -12,7 +12,7 @@ export function appInit() {
     });
   }
   // always run fetch at start
-  schedule.flushByName(TaskNames.NATIVE_FETCH_RECORDINGS);
+  recordingsService.runFetchNow();
 
   startDbListeners();
 }

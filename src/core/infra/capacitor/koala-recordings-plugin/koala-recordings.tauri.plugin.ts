@@ -15,9 +15,9 @@ async function hashFile(path: string): Promise<string> {
 }
 
 class TauriKoalaRecordingsPlugin extends WebPlugin implements KoalaRecordingsPlugin {
-  async selectDir() {
+  async selectDir(data?: { force?: boolean }) {
     let selectedPath = settings.get('selectedDirectory') || null;
-    if (!selectedPath) {
+    if (data?.force === true || !selectedPath) {
       selectedPath = await open({
         directory: true,
         multiple: false,

@@ -3,6 +3,8 @@ import { StoreTables } from '@/core/db/store-constants';
 import KoalaRecordingsManager, {
   FileResult,
 } from '@/core/infra/capacitor/koala-recordings-plugin/koala-recordings.plugin';
+import { schedule } from '@/core/tasks/scheduler.service';
+import { TaskNames } from '@/core/tasks/tasks-registry';
 
 const R = StoreTables.Recordings;
 
@@ -21,6 +23,17 @@ class RecordingsService {
     const res = await KoalaRecordingsManager.getFlatRecordingsList();
     this.upsert(res.files);
     console.log('[fs] done');
+  }
+
+  runFetchNow() {
+    schedule.flushByName(TaskNames.NATIVE_FETCH_RECORDINGS);
+  }
+
+  async selectNewDir() {
+    const selectedPath = await KoalaRecordingsManager.selectDir({ force: true });
+    if (selectedPath) {
+      this.runFetchNow();
+    }
   }
 
   upsert(files: FileResult[]) {

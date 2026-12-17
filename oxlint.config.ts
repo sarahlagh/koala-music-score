@@ -38,6 +38,14 @@ export default defineConfig({
             group: ['../../**'],
             message: 'Avoid deep relative imports; use aliases',
           },
+          {
+            group: ['@/features/*/**'],
+            message: 'Import from feature public API only',
+          },
+          {
+            group: ['**/features/*/**'],
+            message: 'Import from feature public API only',
+          },
         ],
       },
     ],

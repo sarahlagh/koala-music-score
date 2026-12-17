@@ -15,7 +15,7 @@ export type PluginResult = {
 };
 
 export interface KoalaRecordingsPlugin {
-  selectDir(): Promise<{ path: string | null }>;
+  selectDir(data: { force?: boolean }): Promise<{ path: string | null }>;
 
   getFlatRecordingsList(): Promise<{ files: FileResult[] }>;
 }
