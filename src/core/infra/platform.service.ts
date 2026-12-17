@@ -1,5 +1,3 @@
-import '@/core/infra/capacitor/tauri-platform';
-
 import { appConfig } from '@/core/config';
 import { Capacitor } from '@capacitor/core';
 

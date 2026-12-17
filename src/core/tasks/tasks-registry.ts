@@ -1,3 +1,4 @@
+import { recordingsService } from '@/domain/recordings/recordings.service';
 import { triggerNativeSave } from '../db/native/trigger-native-save';
 import { AnyData } from '../db/types';
 import { plt } from '../infra/platform.service';
@@ -6,6 +7,7 @@ import { appLog } from '../logs/logs.service';
 export enum TaskNames {
   LOG_GC = 'log_gc',
   NATIVE_STORE_SAVE = 'native_store_save',
+  NATIVE_FETCH_RECORDINGS = 'native_fetch_recordings',
 }
 
 export type TaskCallback = (inputs?: AnyData) => void;
@@ -21,6 +23,8 @@ class TaskRegistry {
     if (plt.hasNativeSupport()) {
       this.register(TaskNames.NATIVE_STORE_SAVE, () => triggerNativeSave());
     }
+
+    this.register(TaskNames.NATIVE_FETCH_RECORDINGS, () => recordingsService.fetch());
 
     this.register(TaskNames.LOG_GC, () => {
       appLog.gc();

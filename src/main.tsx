@@ -5,6 +5,10 @@ import { messages as enMessages } from './locales/en/messages';
 
 import LoadingApp from './app/pages/LoadingApp';
 import { appConfig } from './core/config';
+
+/** must be imported before plt */
+import '@/core/infra/capacitor/tauri-platform';
+
 import { plt } from './core/infra/platform.service';
 
 i18n.load(appConfig.DEFAULT_LANG, enMessages);

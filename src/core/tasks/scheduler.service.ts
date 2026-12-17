@@ -84,6 +84,7 @@ class TaskScheduler {
 
   private initRecurringTasks() {
     this.startRecurring(TaskNames.LOG_GC, 3600_000); // every hour
+    this.startRecurring(TaskNames.NATIVE_FETCH_RECORDINGS, 60 * 60_000); // every minute
   }
 
   private startRecurring(name: string, nextOccurence: number) {

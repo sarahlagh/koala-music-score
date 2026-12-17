@@ -1,0 +1,23 @@
+import { WithId } from '@/core/db/types';
+import { FileResult } from '@/core/infra/capacitor/koala-filesystem.plugin';
+import { CellSchema, Id } from 'tinybase/with-schemas';
+
+export type RecordingFileRow = FileResult;
+
+export const recordingsSchema = {
+  name: { type: 'string', required: true },
+  uri: { type: 'string', required: true },
+  createdAt: { type: 'number', required: true },
+  updatedAt: { type: 'number', required: true },
+  hash: { type: 'number', required: true },
+} as const satisfies Record<keyof RecordingFileRow, CellSchema>;
+
+export type RecordingMetadataRow = {
+  projectId: Id;
+};
+
+export const recordingsMetadataSchema = {
+  projectId: { type: 'string', required: true },
+} as const satisfies Record<keyof RecordingMetadataRow, CellSchema>;
+
+export type RecordingResult = WithId<Pick<RecordingFileRow, 'name' | 'createdAt' | 'updatedAt'>>;

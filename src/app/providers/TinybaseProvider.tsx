@@ -1,5 +1,6 @@
 import { appConfig } from '@/core/config';
 import { store, storeQueries } from '@/core/db/store';
+import { SID } from '@/core/db/store-constants';
 import { lazy, ReactNode, Suspense } from 'react';
 import { Queries } from 'tinybase/queries';
 import { Store } from 'tinybase/store';
@@ -16,7 +17,16 @@ const TinybaseProvider = ({ children }: { readonly children: ReactNode }) => {
   const untypedStoreQueries = storeQueries as unknown as Queries;
 
   return (
-    <Provider store={untypedStore} queries={untypedStoreQueries}>
+    <Provider
+      storesById={
+        {
+          store: untypedStore,
+        } as const satisfies Record<SID, Store>
+      }
+      queriesById={{
+        store: untypedStoreQueries,
+      }}
+    >
       {appConfig.DEV_ENABLE_TINYBASE_INSPECTOR && (
         <Suspense>
           <Inspector />

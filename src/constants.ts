@@ -1,4 +1,13 @@
-import { constructSharp, folderSharp, home, moonOutline, moonSharp, settingsSharp } from 'ionicons/icons';
+import {
+  constructSharp,
+  folderSharp,
+  home,
+  moonOutline,
+  moonSharp,
+  playOutline,
+  refresh,
+  settingsSharp,
+} from 'ionicons/icons';
 
 export const MAIN_CONTENT_ID = 'main';
 
@@ -10,4 +19,6 @@ export const APPICONS = {
   devToolsPage: constructSharp,
   themeLight: moonOutline,
   themeDark: moonSharp,
+  refresh: refresh,
+  play: playOutline,
 };

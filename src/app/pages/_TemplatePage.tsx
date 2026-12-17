@@ -1,4 +1,4 @@
-import { IonButtons, IonContent, IonHeader, IonMenuButton, IonTitle, IonToolbar } from '@ionic/react';
+import { IonButtons, IonHeader, IonMenuButton, IonTitle, IonToolbar } from '@ionic/react';
 import { ReactNode } from 'react';
 
 type TemplatePageProps = {
@@ -18,16 +18,7 @@ const _TemplatePage = ({ name, children }: TemplatePageProps) => {
           <IonTitle>{name}</IonTitle>
         </IonToolbar>
       </IonHeader>
-
-      <IonContent fullscreen>
-        <IonHeader collapse="condense">
-          <IonToolbar>
-            <IonTitle size="large">{name}</IonTitle>
-          </IonToolbar>
-        </IonHeader>
-
-        {children}
-      </IonContent>
+      {children}
     </>
   );
 };

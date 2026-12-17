@@ -1,4 +1,5 @@
 import { settingsSchema } from '@/core/settings/settings';
+import { recordingsMetadataSchema, recordingsSchema } from '@/domain/recordings/recordings';
 import { ValueSchema } from 'tinybase/with-schemas';
 import { logsSchema } from '../logs/logs';
 import { tasksSchema } from '../tasks/tasks';
@@ -14,6 +15,8 @@ import {
 export const storeTablesSchema = {
   logs: logsSchema,
   tasks: tasksSchema,
+  recordings: recordingsSchema,
+  recordings_metadata: recordingsMetadataSchema,
 } as const satisfies Record<StoreTables, SingleTableSchema>;
 
 export const storeValuesSchema = {

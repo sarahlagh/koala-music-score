@@ -1,0 +1,33 @@
+import { store } from '@/core/db/store';
+import { StoreTables } from '@/core/db/store-constants';
+import KoalaFilesystem, { FileResult } from '@/core/infra/capacitor/koala-filesystem.plugin';
+
+const R = StoreTables.Recordings;
+
+class RecordingsService {
+  constructor() {}
+
+  /** called from task manager */
+  fetch() {
+    setTimeout(async () => {
+      console.log('[fs] updating recording cache');
+      const res = await KoalaFilesystem.getFlatRecordingsList();
+      this.upsert(res.files);
+      console.log('[fs] done');
+    });
+  }
+
+  upsert(files: FileResult[]) {
+    // TODO must compare with existing
+    // update if found
+    // delete if not found
+    // add if new
+    store.transaction(() => {
+      files.forEach((f) => {
+        store.setRow(R, f.uri, f);
+      });
+    });
+  }
+}
+
+export const recordingsService = new RecordingsService();
