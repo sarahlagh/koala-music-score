@@ -5,6 +5,7 @@ class AppConfig implements ImportMetaEnv {
   SCHEDULER_INTERVAL = 1000;
   DEV_ENABLE_TINYBASE_INSPECTOR = false;
   PLATFORM?: 'web' | 'android' | 'tauri';
+  FETCH_RECORDINGS_INTERVAL = 15 * 60000;
 
   constructor(metaEnv: ImportMetaEnv) {
     // transform VITE_ env from .env file

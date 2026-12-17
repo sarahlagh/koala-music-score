@@ -7,4 +7,5 @@ export const settingsSchema = {
   theme: { enum: themeValues, default: 'dark' },
   showDevTools: { type: 'boolean', default: false },
   maxLogHistory: { type: 'number', default: 500 },
+  selectedDirectory: { type: 'string' },
 } as const satisfies Record<string, ValueSchema>;

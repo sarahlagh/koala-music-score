@@ -167,7 +167,6 @@ export const useQueryResults = <
   if (sortBy === undefined) sortBy = queryDef.defaultSortBy;
   const resultTable = useResultTable(queryDef.queryId, queryDef.storeId);
   const rowIds = useResultSortedRowIds(queryDef.queryId, sortBy, descending, offset, limit, queryDef.storeId);
-  console.debug(queryDef.queryId, queryDef.storeId);
   return useMemo(
     () =>
       rowIds.map(

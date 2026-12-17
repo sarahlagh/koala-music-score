@@ -10,11 +10,15 @@ class RecordingsService {
   /** called from task manager */
   fetch() {
     setTimeout(async () => {
-      console.log('[fs] updating recording cache');
-      const res = await KoalaFilesystem.getFlatRecordingsList();
-      this.upsert(res.files);
-      console.log('[fs] done');
+      await this.asyncFetch();
     });
+  }
+
+  async asyncFetch() {
+    console.log('[fs] updating recording cache');
+    const res = await KoalaFilesystem.getFlatRecordingsList();
+    this.upsert(res.files);
+    console.log('[fs] done');
   }
 
   upsert(files: FileResult[]) {

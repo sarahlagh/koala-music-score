@@ -1,7 +1,7 @@
 import { APPICONS } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { recordingsService } from '@/domain/recordings/recordings.service';
-import IconButton from '@/shared/components/IconButton';
+import IconLoadingButton from '@/shared/components/IconLoadingButton';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import { IonContent, IonFooter, IonList, IonToolbar } from '@ionic/react';
 import fetchRecordingsQuery from '../queries/fetchRecordingsQuery';
@@ -10,7 +10,6 @@ import RecordingRow from './RecordingRow';
 const RecordingList = () => {
   useLoadQuery(fetchRecordingsQuery, {});
   const recordings = useQueryResults(fetchRecordingsQuery);
-  console.debug('recordings', recordings);
   return (
     <>
       <IonContent>
@@ -22,7 +21,7 @@ const RecordingList = () => {
       </IonContent>
       <IonFooter>
         <IonToolbar>
-          <IconButton icon={APPICONS.refresh} slot={'end'} onClick={() => recordingsService.fetch()} />
+          <IconLoadingButton icon={APPICONS.refresh} slot={'end'} onClick={() => recordingsService.asyncFetch()} />
         </IonToolbar>
       </IonFooter>
     </>

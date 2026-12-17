@@ -6,10 +6,12 @@ export type RecordingFileRow = FileResult;
 
 export const recordingsSchema = {
   name: { type: 'string', required: true },
+  extension: { type: 'string', required: true },
   uri: { type: 'string', required: true },
   createdAt: { type: 'number', required: true },
   updatedAt: { type: 'number', required: true },
-  hash: { type: 'number', required: true },
+  size: { type: 'number', required: true },
+  hash: { type: 'string', required: true },
 } as const satisfies Record<keyof RecordingFileRow, CellSchema>;
 
 export type RecordingMetadataRow = {
