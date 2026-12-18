@@ -1,4 +1,4 @@
-import KoalaRecordingsManager from '@/core/infra/capacitor/koala-recordings-plugin/koala-recordings.plugin';
+import { KoalaRecordingsManagerReadFile } from '@/core/infra/capacitor/koala-recordings-plugin/streaming';
 import { midiFilesService } from '@/domain/midi/midi-files.service';
 import { Midi } from '@tonejs/midi';
 import * as Tone from 'tone';
@@ -22,7 +22,7 @@ class TonePlayer {
 
   async fetchMidi(uri: string) {
     console.log('[player] fetching file content', uri);
-    const bufferStr = (await KoalaRecordingsManager.readFile({ uri })).data;
+    const bufferStr = await KoalaRecordingsManagerReadFile(uri);
     if (!bufferStr) return;
     const rawBuffer = Uint8Array.fromBase64(bufferStr);
     const midi = new Midi(rawBuffer);

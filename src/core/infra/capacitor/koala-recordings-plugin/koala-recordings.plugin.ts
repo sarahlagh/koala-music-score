@@ -14,7 +14,17 @@ export interface KoalaRecordingsPlugin {
 
   getFlatRecordingsList(data: { path: string; allowedExtensions: string[] }): Promise<{ files: FileResult[] }>;
 
-  readFile(data: { uri: string }): Promise<{ data?: string }>;
+  readFile(data: {
+    uri: string;
+    /** only applicable on android: the identifier for streaming */
+    streamId?: number;
+    /** only applicable on android: should be true if file is binary; false if text */
+    asBase64?: boolean;
+  }): Promise<{
+    content: string | null;
+    eof: boolean;
+    streamId?: number;
+  }>;
 }
 
 const KoalaRecordingsManager = registerPlugin<KoalaRecordingsPlugin>('KoalaRecordingsManager', {

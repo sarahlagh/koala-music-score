@@ -60,10 +60,11 @@ class TauriKoalaRecordingsPlugin extends WebPlugin implements KoalaRecordingsPlu
     }
   }
 
-  async readFile(data: { uri: string }): Promise<{ data: string }> {
+  async readFile(data: { uri: string }): Promise<{ content: string | null; eof: boolean; streamId?: number }> {
     const rawBuffer = await readFile(data.uri);
     return {
-      data: rawBuffer.toBase64(),
+      content: rawBuffer.toBase64(),
+      eof: true,
     };
   }
 }

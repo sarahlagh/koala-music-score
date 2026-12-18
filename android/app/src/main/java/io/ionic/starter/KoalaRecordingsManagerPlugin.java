@@ -1,5 +1,8 @@
 package io.ionic.starter;
 
+import static io.ionic.starter.PluginUtils.getFileBase64Content;
+import static io.ionic.starter.PluginUtils.hasPersistedPermissions;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -9,6 +12,7 @@ import android.provider.DocumentsContract;
 import android.util.Base64;
 
 import androidx.activity.result.ActivityResult;
+import androidx.documentfile.provider.DocumentFile;
 
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -19,16 +23,11 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-import androidx.documentfile.provider.DocumentFile;
-
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.StringBufferInputStream;
 import java.math.BigInteger;
-import java.nio.file.Files;
-import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.List;
@@ -84,7 +83,7 @@ public class KoalaRecordingsManagerPlugin extends Plugin {
       List<String> allowedExtensions = call.getArray("allowedExtensions").toList();
       Uri uriObj = Uri.parse(fileUri);
       // check perms are still granted
-      if (!hasPersistedPermissions(uriObj)) {
+      if (!hasPersistedPermissions(uriObj, getContext())) {
         call.reject("perms not persisted");
         return;
       }
@@ -144,53 +143,31 @@ public class KoalaRecordingsManagerPlugin extends Plugin {
     }
   }
 
-  private boolean hasPersistedPermissions(Uri uri) {
-    String childId = DocumentsContract.getDocumentId(uri);
-    List<UriPermission> permissions = getContext().getContentResolver().getPersistedUriPermissions();
-    for (UriPermission perm : permissions) {
-      if (!perm.isReadPermission()) continue;
-      Uri root = perm.getUri();
-      String rootId = DocumentsContract.getTreeDocumentId(root);
-      if (childId.equals(rootId) || childId.startsWith(rootId + "/")) {
-        return true; // input is tree root or descendant
-      }
-    }
-    return false;
-  }
-
   @PluginMethod
   public void readFile(PluginCall call) {
     try {
       String fileUri = call.getString("uri");
+      Integer streamId = call.getInt("streamId");
+      if (fileUri == null) {
+        call.reject("parameter uri is mandatory");
+        return;
+      }
       Uri uriObj = Uri.parse(fileUri);
+      DocumentFile file = DocumentFile.fromTreeUri(getContext(), uriObj);
+      if (file == null) {
+        call.reject("invalid file uri");
+        return;
+      }
       // check perms are still granted
-      if (!hasPersistedPermissions(uriObj)) {
+      if (!hasPersistedPermissions(uriObj, getContext())) {
         call.reject("perms not persisted");
         return;
       }
-      JSObject ret = new JSObject();
-      String base64Content = getFileBase64Content(uriObj, getContext());
-      if (base64Content != null) {
-        ret.put("data", base64Content);
-      }
-      call.resolve(ret);
-
+      StreamUtils.handleReadStreaming(call, getContext(), streamId, uriObj, file.length());
     } catch (Throwable e) {
       String message = e.getMessage();
       Logger.error(message, e);
       call.reject(e.getMessage());
-    }
-  }
-
-  private String getFileBase64Content(Uri fileUri, Context context) throws IOException {
-    try (InputStream in = context.getContentResolver().openInputStream(fileUri);
-         BufferedInputStream bi = new BufferedInputStream(in);
-         ByteArrayOutputStream baos = new ByteArrayOutputStream();
-    ) {
-      if (in == null) throw new IOException("invalid data");
-      int theByte;
-      while((theByte = bi.read()) != -1) baos.write(theByte);
-      return Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP);
     }
   }
 }
