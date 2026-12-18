@@ -1,3 +1,4 @@
+// oxlint-disable typescript/no-explicit-any
 import { plt } from '@/core/infra/platform.service';
 import { AppLogLevel } from '@/core/logs/logs';
 import { appLog } from '@/core/logs/logs.service';

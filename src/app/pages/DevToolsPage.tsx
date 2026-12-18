@@ -1,5 +1,4 @@
-import { appConfig } from '@/core/config';
-import { IonContent } from '@ionic/react';
+import { DevTools } from '@/features/dev-tools';
 import { useLingui } from '@lingui/react/macro';
 import NotFound from '../components/NotFound';
 import useShowDevTools from '../hooks/useShowDevTools';
@@ -13,7 +12,7 @@ const DevToolsPage = () => {
   }
   return (
     <_TemplatePage name={t`Dev Tools`}>
-      <IonContent>{JSON.stringify(appConfig)}</IonContent>
+      <DevTools />
     </_TemplatePage>
   );
 };

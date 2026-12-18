@@ -1,13 +1,16 @@
 import {
+  caretForwardCircleOutline,
   constructSharp,
   folderSharp,
   home,
+  informationCircleOutline,
   moonOutline,
   moonSharp,
   playOutline,
   refresh,
   settingsSharp,
   trashOutline,
+  warningOutline,
 } from 'ionicons/icons';
 
 export const MAIN_CONTENT_ID = 'main';
@@ -26,4 +29,7 @@ export const APPICONS = {
   refresh: refresh,
   play: playOutline,
   delete: trashOutline,
+  warning: warningOutline,
+  info: informationCircleOutline,
+  runNow: caretForwardCircleOutline,
 };
