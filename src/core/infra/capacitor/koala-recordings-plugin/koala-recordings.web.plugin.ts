@@ -38,6 +38,10 @@ class MockWebKoalaFilesystemPlugin extends WebPlugin implements KoalaRecordingsP
 
     return { files };
   }
+
+  readFile(data: { uri: string }): Promise<{ data: string }> {
+    throw new Error('Method not implemented.');
+  }
 }
 
 export default MockWebKoalaFilesystemPlugin;

@@ -19,22 +19,70 @@ msgstr "Are you sure?"
 msgid "Cancel"
 msgstr "Cancel"
 
+#: src/features/dev-tools/components/TasksCard.tsx:125
+msgid "Cancel Task"
+msgstr "Cancel Task"
+
+#: src/features/dev-tools/components/TasksCard.tsx:142
+msgid "close"
+msgstr "close"
+
 #: src/shared/modals/AreYouSureAlert.tsx:39
 msgid "Confirm"
 msgstr "Confirm"
 
+#: src/features/dev-tools/components/LogsCard.tsx:129
+msgid "Delete All"
+msgstr "Delete All"
+
 #: src/app/components/Menu.tsx:72
-#: src/app/pages/DevToolsPage.tsx:15
+#: src/app/pages/DevToolsPage.tsx:14
 msgid "Dev Tools"
 msgstr "Dev Tools"
+
+#: src/features/dev-tools/components/DevTools.tsx:29
+msgid "Dev Tools Enabled"
+msgstr "Dev Tools Enabled"
 
 #: src/features/settings-ui/components/Settings.tsx:24
 msgid "Directory path"
 msgstr "Directory path"
 
+#: src/features/dev-tools/components/TasksCard.tsx:33
+msgid "Fetch recordings"
+msgstr "Fetch recordings"
+
+#: src/features/dev-tools/components/LogsCard.tsx:132
+msgid "Hide Filters"
+msgstr "Hide Filters"
+
+#: src/features/dev-tools/components/TasksCard.tsx:139
+msgid "Inputs: {inputsStr} </br> {errorMsg}"
+msgstr "Inputs: {inputsStr} </br> {errorMsg}"
+
+#: src/features/dev-tools/components/TasksCard.tsx:35
+msgid "Log Maintenance"
+msgstr "Log Maintenance"
+
+#: src/features/dev-tools/components/LogsCard.tsx:70
+msgid "Logs"
+msgstr "Logs"
+
+#: src/features/dev-tools/components/TasksCard.tsx:32
+msgid "Native Storage"
+msgstr "Native Storage"
+
 #: src/features/settings-ui/components/Settings.tsx:33
 msgid "No directory selected"
 msgstr "No directory selected"
+
+#: src/features/dev-tools/components/TasksCard.tsx:61
+msgid "No pending tasks"
+msgstr "No pending tasks"
+
+#: src/features/dev-tools/components/TasksCard.tsx:43
+msgid "none"
+msgstr "none"
 
 #: src/app/components/NotFound.tsx:4
 msgid "Not Found"
@@ -45,10 +93,30 @@ msgstr "Not Found"
 msgid "Projects"
 msgstr "Projects"
 
+#: src/features/dev-tools/components/TasksCard.tsx:82
+msgid "Ran at:  {relativeDate} with errors"
+msgstr "Ran at:  {relativeDate} with errors"
+
 #: src/app/components/Menu.tsx:65
 #: src/app/pages/TrashPage.tsx:8
 msgid "Recycle Bin"
 msgstr "Recycle Bin"
+
+#: src/features/dev-tools/components/TasksCard.tsx:113
+msgid "Run Now"
+msgstr "Run Now"
+
+#: src/features/dev-tools/components/TasksCard.tsx:34
+msgid "Scan the collection for changes"
+msgstr "Scan the collection for changes"
+
+#: src/features/dev-tools/components/TasksCard.tsx:75
+msgid "Scheduled at:  "
+msgstr "Scheduled at:  "
+
+#: src/features/dev-tools/components/TasksCard.tsx:54
+msgid "Scheduled Tasks"
+msgstr "Scheduled Tasks"
 
 #: src/features/settings-ui/components/Settings.tsx:40
 msgid "select"
@@ -59,6 +127,22 @@ msgstr "select"
 msgid "Settings"
 msgstr "Settings"
 
+#: src/features/dev-tools/components/TasksCard.tsx:99
+msgid "Show details"
+msgstr "Show details"
+
+#: src/features/dev-tools/components/LogsCard.tsx:132
+msgid "Show Filters"
+msgstr "Show Filters"
+
 #: src/features/settings-ui/components/Settings.tsx:27
 msgid "The directory where you keep your recordings."
 msgstr "The directory where you keep your recordings."
+
+#: src/features/dev-tools/components/TasksCard.tsx:159
+msgid "This will cancel the task"
+msgstr "This will cancel the task"
+
+#: src/features/dev-tools/components/TasksCard.tsx:149
+msgid "This will execute the task immediately"
+msgstr "This will execute the task immediately"

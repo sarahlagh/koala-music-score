@@ -121,15 +121,11 @@ public class KoalaRecordingsManagerPlugin extends Plugin {
   }
 
   private void enrichFileEntryFromContent(JSObject jsFile, Uri fileUri, Context context) {
-    try (InputStream in = context.getContentResolver().openInputStream(fileUri);
-         BufferedInputStream bi = new BufferedInputStream(in);
-         ByteArrayOutputStream baos = new ByteArrayOutputStream();
-         ) {
-      if (in == null) throw new IOException("invalid data");
-      int theByte;
-      while((theByte = bi.read()) != -1) baos.write(theByte);
-      String base64Content = Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP);
-      jsFile.put("hash", getHash(base64Content));
+    try {
+      String base64Content = getFileBase64Content(fileUri, context);
+      if (base64Content != null) {
+        jsFile.put("hash", getHash(base64Content));
+      }
     } catch (Throwable e) {
       Logger.error(e.getMessage(), e);
     }
@@ -148,7 +144,6 @@ public class KoalaRecordingsManagerPlugin extends Plugin {
     }
   }
 
-
   private boolean hasPersistedPermissions(Uri uri) {
     String childId = DocumentsContract.getDocumentId(uri);
     List<UriPermission> permissions = getContext().getContentResolver().getPersistedUriPermissions();
@@ -161,5 +156,41 @@ public class KoalaRecordingsManagerPlugin extends Plugin {
       }
     }
     return false;
+  }
+
+  @PluginMethod
+  public void readFile(PluginCall call) {
+    try {
+      String fileUri = call.getString("uri");
+      Uri uriObj = Uri.parse(fileUri);
+      // check perms are still granted
+      if (!hasPersistedPermissions(uriObj)) {
+        call.reject("perms not persisted");
+        return;
+      }
+      JSObject ret = new JSObject();
+      String base64Content = getFileBase64Content(uriObj, getContext());
+      if (base64Content != null) {
+        ret.put("data", base64Content);
+      }
+      call.resolve(ret);
+
+    } catch (Throwable e) {
+      String message = e.getMessage();
+      Logger.error(message, e);
+      call.reject(e.getMessage());
+    }
+  }
+
+  private String getFileBase64Content(Uri fileUri, Context context) throws IOException {
+    try (InputStream in = context.getContentResolver().openInputStream(fileUri);
+         BufferedInputStream bi = new BufferedInputStream(in);
+         ByteArrayOutputStream baos = new ByteArrayOutputStream();
+    ) {
+      if (in == null) throw new IOException("invalid data");
+      int theByte;
+      while((theByte = bi.read()) != -1) baos.write(theByte);
+      return Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP);
+    }
   }
 }

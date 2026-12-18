@@ -3,11 +3,13 @@ import { store } from '@/core/db/store';
 import { StoreTables } from '@/core/db/store-constants';
 import { FileResult } from '@/core/infra/capacitor/koala-recordings-plugin/koala-recordings.plugin';
 import { Id } from 'tinybase/with-schemas';
+import { midiFilesService } from '../midi/midi-files.service';
 import { extractExtension } from './extensions';
 import { DeletionType, Recording } from './recordings';
 
 const R = StoreTables.Recordings;
-const M = StoreTables.RecordingsMetadata;
+const RM = StoreTables.RecordingsMetadata;
+const M = StoreTables.MidiFiles;
 
 class RecordingsService {
   constructor() {}
@@ -15,8 +17,8 @@ class RecordingsService {
   list(): Recording[] {
     const recordings: Recording[] = [];
     const rTable = store.getTable(R);
-    const mTable = store.getTable(M);
-    store.getRowIds(M).forEach((rowId) => {
+    const mTable = store.getTable(RM);
+    store.getRowIds(RM).forEach((rowId) => {
       recordings.push({
         ...rTable[rowId],
         ...mTable[rowId],
@@ -40,18 +42,26 @@ class RecordingsService {
         const [name, extension] = extractExtension(f.filename);
         store.setRow(R, rowId, { ...f, name, extension });
 
-        if (oldRowId && store.hasRow(M, oldRowId)) {
-          const oldMeta = store.getRow(M, oldRowId);
+        if (oldRowId && store.hasRow(RM, oldRowId)) {
+          // if found duplicate === rename => move old rows to new id
+          const oldMeta = store.getRow(RM, oldRowId);
+          const oldMidi = store.getRow(M, oldRowId);
           delete oldMeta.deletedBy;
-          store.setRow(M, rowId, oldMeta);
+          store.setRow(RM, rowId, oldMeta);
+          if (oldMidi) store.setRow(M, rowId, oldMidi);
           this.hardDelete(oldRowId);
           leftoverIds.delete(oldRowId);
-        } else if (!store.hasRow(M, rowId)) {
-          store.setRow(M, rowId, {
+        } else if (!store.hasRow(RM, rowId)) {
+          // if no duplicate and new
+          store.setRow(RM, rowId, {
             projectId: DEFAULT_PROJECT_ID,
           });
-        } else if (store.hasCell(M, rowId, 'deletedBy')) {
-          store.delCell(M, rowId, 'deletedBy');
+        } else if (store.hasCell(RM, rowId, 'deletedBy')) {
+          // if no duplicate and previously deleted
+          store.delCell(RM, rowId, 'deletedBy');
+        } else if (store.getCell(R, rowId, 'hash') !== f.hash) {
+          // if no duplicate and previously upserted with an old hash
+          midiFilesService.clear(rowId);
         }
         leftoverIds.delete(rowId);
       });
@@ -65,12 +75,13 @@ class RecordingsService {
   }
 
   softDelete(rowId: Id, by: DeletionType) {
-    store.setCell(M, rowId, 'deletedBy', by);
+    store.setCell(RM, rowId, 'deletedBy', by);
   }
 
   hardDelete(rowId: Id) {
     store.transaction(() => {
       store.delRow(R, rowId);
+      store.delRow(RM, rowId);
       store.delRow(M, rowId);
     });
   }

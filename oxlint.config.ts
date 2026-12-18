@@ -23,6 +23,8 @@ export default defineConfig({
     'lingui/no-trans-inside-trans': 'warn',
     'lingui/no-expression-in-message': 'warn',
 
+    'typescript/no-explicit-any': 'error',
+
     'no-restricted-imports': [
       'error',
       {
@@ -56,7 +58,7 @@ export default defineConfig({
     {
       files: ['test/**'],
       rules: {
-        '@typescript-eslint/no-explicit-any': 'off',
+        'typescript-eslint/no-explicit-any': 'off',
         'no-restricted-imports': 'off',
       },
     },

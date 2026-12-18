@@ -34,11 +34,13 @@
     "@capacitor/status-bar": "9.0.2",
     "@ionic/react": "^9.0.0",
     "@lingui/react": "^6.12.0",
+    "@tonejs/midi": "^2.0.28",
     "ionicons": "^8.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router": "8",
-    "tinybase": "^10.1.0"
+    "tinybase": "^10.1.0",
+    "tone": "15.1.22"
   },
   "devDependencies": {
     "@capacitor/cli": "9.1.1",

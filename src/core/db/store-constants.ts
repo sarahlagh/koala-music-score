@@ -6,9 +6,15 @@ export enum StoreTables {
   Tasks = 'tasks',
   Recordings = 'recordings',
   RecordingsMetadata = 'recordings_metadata',
+  MidiFiles = 'midi_files',
   // Projects = 'projects',
 }
-export const NATIVE_STORE_EXCLUDE = [StoreTables.Logs, StoreTables.Tasks, StoreTables.Recordings];
+export const NATIVE_STORE_EXCLUDE = [
+  StoreTables.Logs,
+  StoreTables.Tasks,
+  StoreTables.Recordings,
+  StoreTables.MidiFiles,
+];
 export const NATIVE_STORE_WATCH: TableIdFromSchema<StoreTablesType>[] = [];
 
 export type StoreQueriesId = 'store';

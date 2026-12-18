@@ -59,6 +59,13 @@ class TauriKoalaRecordingsPlugin extends WebPlugin implements KoalaRecordingsPlu
       return { files: [] };
     }
   }
+
+  async readFile(data: { uri: string }): Promise<{ data: string }> {
+    const rawBuffer = await readFile(data.uri);
+    return {
+      data: rawBuffer.toBase64(),
+    };
+  }
 }
 
 export default TauriKoalaRecordingsPlugin;

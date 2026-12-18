@@ -1,0 +1,28 @@
+import { store } from '@/core/db/store';
+import { StoreTables } from '@/core/db/store-constants';
+import type { Midi } from '@tonejs/midi';
+import { Id } from 'tinybase/with-schemas';
+import { MidiFileRow } from './midi';
+
+const M = StoreTables.MidiFiles;
+
+class MidiFilesService {
+  constructor() {}
+
+  getMidi(rowId: Id): Midi | undefined {
+    const data = store.getCell(M, rowId, 'midi') as MidiFileRow['midi'];
+    return data ? JSON.parse(data) : undefined;
+  }
+
+  setMidi(rowId: Id, midi: Midi) {
+    store.setRow(M, rowId, { midi: JSON.stringify(midi) });
+  }
+
+  clear(rowId: Id) {
+    if (store.hasRow(M, rowId)) {
+      store.delRow(M, rowId);
+    }
+  }
+}
+
+export const midiFilesService = new MidiFilesService();

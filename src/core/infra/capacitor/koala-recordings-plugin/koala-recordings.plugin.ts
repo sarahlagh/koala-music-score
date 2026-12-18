@@ -9,14 +9,12 @@ export type FileResult = {
   hash: string;
 };
 
-export type PluginResult = {
-  status: boolean;
-};
-
 export interface KoalaRecordingsPlugin {
   selectDir(): Promise<{ path: string | null }>;
 
   getFlatRecordingsList(data: { path: string; allowedExtensions: string[] }): Promise<{ files: FileResult[] }>;
+
+  readFile(data: { uri: string }): Promise<{ data?: string }>;
 }
 
 const KoalaRecordingsManager = registerPlugin<KoalaRecordingsPlugin>('KoalaRecordingsManager', {
