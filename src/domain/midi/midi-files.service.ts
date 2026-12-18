@@ -9,12 +9,12 @@ const M = StoreTables.MidiFiles;
 class MidiFilesService {
   constructor() {}
 
-  getMidi(rowId: Id): Midi | undefined {
+  getMidiFile(rowId: Id): Midi | undefined {
     const data = store.getCell(M, rowId, 'midi') as MidiFileRow['midi'];
     return data ? JSON.parse(data) : undefined;
   }
 
-  setMidi(rowId: Id, midi: Midi) {
+  setMidiFile(rowId: Id, midi: Midi) {
     store.setRow(M, rowId, { midi: JSON.stringify(midi) });
   }
 
