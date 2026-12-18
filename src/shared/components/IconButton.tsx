@@ -1,6 +1,6 @@
 import { IonButton, IonIcon } from '@ionic/react';
 
-type IconButtonProps = { icon: string } & React.HTMLAttributes<HTMLButtonElement> &
+type IconButtonProps = { icon: string; disabled?: boolean } & React.HTMLAttributes<HTMLButtonElement> &
   React.HTMLAttributes<HTMLIonButtonElement>;
 
 const IconButton = (props: IconButtonProps) => {

@@ -41,8 +41,9 @@ describe('recordings service', () => {
   test('should upsert new files', () => {
     const testFiles = getTestFiles();
     expect(recordingsService.list()).toHaveLength(0);
-    recordingsService.upsert(testFiles);
+    const changedUris = recordingsService.upsert(testFiles);
     expect(recordingsService.list()).toHaveLength(testFiles.length);
+    expect(changedUris).toHaveLength(testFiles.length);
   });
 
   test('should upsert existing unchanged files', () => {
@@ -53,10 +54,12 @@ describe('recordings service', () => {
     // add one
     const newFile = newTestFile('newTest.0.mid');
     testFiles.push(newFile);
-    recordingsService.upsert(testFiles);
+    const changedUris = recordingsService.upsert(testFiles);
 
     const newList = recordingsService.list();
     expect(newList).toHaveLength(_testFiles.length + 1);
+    expect(changedUris).toHaveLength(1);
+    expect(changedUris.has(newFile.uri)).toBe(true);
     delete (newFile as any).filename;
     expect(newList).toEqual([
       ...previous,
@@ -102,11 +105,12 @@ describe('recordings service', () => {
     // delete one
     const deletedFile = testFiles.splice(0, 1)[0];
 
-    recordingsService.upsert(testFiles);
+    const changedUris = recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
     const idx = recordings.findIndex((r) => deletedFile.uri === r.uri);
     expect(recordings).toHaveLength(_testFiles.length);
+    expect(changedUris).toHaveLength(0);
     expect(idx).toBeGreaterThanOrEqual(0);
     expect(recordings[idx]).toBeDefined();
     expect(recordings[idx].deletedBy).toBe('fs');
@@ -121,11 +125,13 @@ describe('recordings service', () => {
     testFiles[0].size = 999;
     testFiles[0].updatedAt = Date.now();
     testFiles[0].hash = '9999';
-    recordingsService.upsert(testFiles);
+    const changedUris = recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
     const idx = recordings.findIndex((r) => testFiles[0].uri === r.uri);
     expect(recordings).toHaveLength(_testFiles.length);
+    expect(changedUris).toHaveLength(1);
+    expect(changedUris.has(testFiles[0].uri)).toBe(true);
     expect(idx).toBeGreaterThanOrEqual(0);
     expect(recordings[idx]).toBeDefined();
     expect(recordings[idx].deletedBy).toBeUndefined();
@@ -145,12 +151,13 @@ describe('recordings service', () => {
     const oldUri = testFiles[0].uri;
     testFiles[0].filename = testFiles[0].filename.replace('mid', 'moved');
     testFiles[0].uri = testFiles[0].filename;
-    recordingsService.upsert(testFiles);
+    const changedUris = recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
     const idxOld = recordings.findIndex((r) => oldUri === r.uri);
     const idxNew = recordings.findIndex((r) => testFiles[0].uri === r.uri);
     expect(recordings).toHaveLength(_testFiles.length);
+    expect(changedUris).toHaveLength(0);
     expect(idxOld).toBe(-1);
     expect(idxNew).toBeGreaterThanOrEqual(0);
     // user-defined metadata didn't change
@@ -166,12 +173,13 @@ describe('recordings service', () => {
     const oldUri = testFiles[0].uri;
     testFiles[0].filename = 'moved.mid';
     testFiles[0].uri = testFiles[0].filename;
-    recordingsService.upsert(testFiles);
+    const changedUris = recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
     const idxOld = recordings.findIndex((r) => oldUri === r.uri);
     const idxNew = recordings.findIndex((r) => testFiles[0].uri === r.uri);
     expect(recordings).toHaveLength(_testFiles.length);
+    expect(changedUris).toHaveLength(0);
     expect(idxOld).toBe(-1);
     expect(idxNew).toBeGreaterThanOrEqual(0);
     // user-defined metadata didn't change
@@ -189,11 +197,12 @@ describe('recordings service', () => {
 
     // put it back
     testFiles.push(deletedFile);
-    recordingsService.upsert(testFiles);
+    const changedUris = recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
     const idx = recordings.findIndex((r) => deletedFile.uri === r.uri);
     expect(recordings).toHaveLength(_testFiles.length);
+    expect(changedUris).toHaveLength(0);
     expect(idx).toBeGreaterThanOrEqual(0);
     expect(recordings[idx]).toBeDefined();
     expect(recordings[idx].projectId).toBe('1');
@@ -213,11 +222,12 @@ describe('recordings service', () => {
     deletedFile.uri = 'sneaky';
     deletedFile.filename = 'sneaky.mid';
     testFiles.push(deletedFile);
-    recordingsService.upsert(testFiles);
+    const changedUris = recordingsService.upsert(testFiles);
 
     const recordings = recordingsService.list();
     const idx = recordings.findIndex((r) => deletedFile.uri === r.uri);
     expect(recordings).toHaveLength(_testFiles.length);
+    expect(changedUris).toHaveLength(0);
     expect(idx).toBeGreaterThanOrEqual(0);
     expect(recordings[idx]).toBeDefined();
     expect(recordings[idx].projectId).toBe('1');
@@ -233,6 +243,7 @@ describe('recordings service', () => {
     expect(recordingsService.list()).toEqual(files.toSpliced(0, 1));
     expect(store.hasRow(StoreTables.Recordings, files[0].id)).toBe(false);
     expect(store.hasRow(StoreTables.RecordingsMetadata, files[0].id)).toBe(false);
+    expect(store.hasRow(StoreTables.MidiFiles, files[0].id)).toBe(false);
   });
 });
 

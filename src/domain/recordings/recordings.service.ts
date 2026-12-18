@@ -29,11 +29,13 @@ class RecordingsService {
   }
 
   upsert(files: FileResult[]) {
+    const changedUris = new Set<string>();
     const existing = this.list();
     const leftoverIds = new Set(store.getRowIds(R));
     store.transaction(() => {
       files.forEach((f) => {
         const rowId = f.uri;
+        const oldHash = store.getCell(R, rowId, 'hash');
         let oldRowId: string | undefined = undefined;
         if (!store.hasRow(R, rowId)) {
           // try to detect duplicate / result of move?
@@ -56,12 +58,16 @@ class RecordingsService {
           store.setRow(RM, rowId, {
             projectId: DEFAULT_PROJECT_ID,
           });
+          changedUris.add(rowId);
         } else if (store.hasCell(RM, rowId, 'deletedBy')) {
           // if no duplicate and previously deleted
           store.delCell(RM, rowId, 'deletedBy');
-        } else if (store.getCell(R, rowId, 'hash') !== f.hash) {
+        } else if (oldHash !== f.hash) {
           // if no duplicate and previously upserted with an old hash
           midiFilesService.clear(rowId);
+          changedUris.add(rowId);
+        } else if (!store.hasCell(M, rowId, 'midi')) {
+          changedUris.add(rowId);
         }
         leftoverIds.delete(rowId);
       });
@@ -72,6 +78,7 @@ class RecordingsService {
         });
       }
     });
+    return changedUris;
   }
 
   softDelete(rowId: Id, by: DeletionType) {

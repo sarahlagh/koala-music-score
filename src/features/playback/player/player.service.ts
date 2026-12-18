@@ -20,6 +20,17 @@ class TonePlayer {
     }
   }
 
+  async fetchMidi(uri: string) {
+    console.log('[player] fetching file content', uri);
+    const bufferStr = (await KoalaRecordingsManager.readFile({ uri })).data;
+    if (!bufferStr) return;
+    const rawBuffer = Uint8Array.fromBase64(bufferStr);
+    const midi = new Midi(rawBuffer);
+    midiFilesService.setMidiFile(uri, midi);
+    console.log('[player] midi cache set', uri);
+    return midi;
+  }
+
   private async start() {
     if (Tone.getContext().state !== 'running') {
       await Tone.start();
@@ -28,14 +39,7 @@ class TonePlayer {
 
   private async getMidi(uri: string) {
     let midi = midiFilesService.getMidiFile(uri);
-    if (!midi) {
-      const bufferStr = (await KoalaRecordingsManager.readFile({ uri })).data;
-      if (!bufferStr) return;
-      const rawBuffer = Uint8Array.fromBase64(bufferStr);
-      midi = new Midi(rawBuffer);
-      midiFilesService.setMidiFile(uri, midi);
-    }
-    return midi;
+    return midi ? midi : this.fetchMidi(uri);
   }
 
   private playMidi(midi: Midi): Promise<boolean> {

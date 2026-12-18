@@ -12,7 +12,7 @@ export function appInit() {
     });
   }
   // always run fetch at start
-  recordingFilesService.fetchNow();
+  recordingFilesService.runTaskNow();
 
   startDbListeners();
 }

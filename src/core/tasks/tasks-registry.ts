@@ -22,7 +22,7 @@ class TaskRegistry {
     //   this.register(TaskNames.NATIVE_STORE_SAVE, () => triggerNativeSave());
     // }
 
-    this.register(TaskNames.NATIVE_FETCH_RECORDINGS, () => recordingFilesService.fetch());
+    this.register(TaskNames.NATIVE_FETCH_RECORDINGS, () => recordingFilesService.scheduleFetch());
 
     this.register(TaskNames.LOG_GC, () => {
       appLog.gc();
