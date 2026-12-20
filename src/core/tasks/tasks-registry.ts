@@ -1,5 +1,6 @@
 import { recordingFilesService } from '@/domain/recordings/recording-files.service';
 import { AnyData } from '../db/types';
+import { plt } from '../infra/platform.service';
 import { appLog } from '../logs/logs.service';
 
 export enum TaskNames {
@@ -22,7 +23,9 @@ class TaskRegistry {
     //   this.register(TaskNames.NATIVE_STORE_SAVE, () => triggerNativeSave());
     // }
 
-    this.register(TaskNames.NATIVE_FETCH_RECORDINGS, () => recordingFilesService.scheduleFetch());
+    if (!plt.isDev()) {
+      this.register(TaskNames.NATIVE_FETCH_RECORDINGS, () => recordingFilesService.scheduleFetch());
+    }
 
     this.register(TaskNames.LOG_GC, () => {
       appLog.gc();

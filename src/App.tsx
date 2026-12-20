@@ -42,6 +42,7 @@ import { BrowserRouter } from 'react-router';
 import { appInit } from './app-init';
 import MainLayout from './app/MainLayout';
 import TinybaseProvider from './app/providers/TinybaseProvider';
+import { ToastProvider } from './app/providers/ToastProvider';
 import { plt } from './core/infra/platform.service';
 import './core/infra/polyfills/log-polyfill';
 
@@ -55,11 +56,13 @@ const App: React.FC = () => {
   return (
     <I18nProvider i18n={i18n}>
       <TinybaseProvider>
-        <BrowserRouter>
-          <IonApp className={plt.getPlatform()}>
-            <MainLayout />
-          </IonApp>
-        </BrowserRouter>
+        <ToastProvider>
+          <BrowserRouter>
+            <IonApp className={plt.getPlatform()}>
+              <MainLayout />
+            </IonApp>
+          </BrowserRouter>
+        </ToastProvider>
       </TinybaseProvider>
     </I18nProvider>
   );

@@ -3,6 +3,7 @@ import { getUniqueId } from 'tinybase';
 import { AnyObject, getHash } from 'tinybase/with-schemas';
 import { store } from '../db/store';
 import { StoreTables } from '../db/store-constants';
+import { plt } from '../infra/platform.service';
 import { appLog } from '../logs/logs.service';
 import { ScheduledTask, ScheduledTaskRow } from './tasks';
 import { TaskNames, taskRegistry } from './tasks-registry';
@@ -84,7 +85,9 @@ class TaskScheduler {
 
   private initRecurringTasks() {
     this.startRecurring(TaskNames.LOG_GC, 3600_000); // every hour
-    this.startRecurring(TaskNames.NATIVE_FETCH_RECORDINGS, appConfig.FETCH_RECORDINGS_INTERVAL);
+    if (!plt.isDev()) {
+      this.startRecurring(TaskNames.NATIVE_FETCH_RECORDINGS, appConfig.FETCH_RECORDINGS_INTERVAL);
+    }
   }
 
   private startRecurring(name: string, nextOccurence: number) {

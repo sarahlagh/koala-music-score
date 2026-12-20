@@ -90,6 +90,7 @@ export class WebBetterFilesystem extends WebPlugin implements BetterFilesystemPl
 
 const BetterFilesystem = registerPlugin<BetterFilesystemPlugin>('BetterFilesystem', {
   web: import('./better-filesystem.web.plugin').then((m) => new m.default()),
+  tauri: import('./better-filesystem.tauri.plugin').then((m) => new m.default()),
 });
 
 export default BetterFilesystem;
