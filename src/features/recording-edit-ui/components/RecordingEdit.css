@@ -1,0 +1,10 @@
+.score-content {
+  display: flex;
+  height: 100%;
+  text-align: center;
+
+  #score {
+    height: 100%;
+    display: inline-block;
+  }
+}
