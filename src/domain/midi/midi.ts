@@ -54,7 +54,7 @@ interface PitchBend {
   value: number;
 }
 
-interface Note {
+export interface Note {
   time: number;
   midi: number;
   name: string;
