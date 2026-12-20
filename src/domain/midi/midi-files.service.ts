@@ -1,20 +1,19 @@
 import { store } from '@/core/db/store';
 import { StoreTables } from '@/core/db/store-constants';
-import type { Midi } from '@tonejs/midi';
 import { Id } from 'tinybase/with-schemas';
-import { MidiFileRow } from './midi';
+import { MidiFileRow, MidiRepresentation } from './midi';
 
 const M = StoreTables.MidiFiles;
 
 class MidiFilesService {
   constructor() {}
 
-  getMidiFile(rowId: Id): Midi | undefined {
+  getMidiFile(rowId: Id): MidiRepresentation | undefined {
     const data = store.getCell(M, rowId, 'midi') as MidiFileRow['midi'];
     return data ? JSON.parse(data) : undefined;
   }
 
-  setMidiFile(rowId: Id, midi: Midi) {
+  setMidiFile(rowId: Id, midi: MidiRepresentation) {
     store.setRow(M, rowId, { midi: JSON.stringify(midi) });
   }
 

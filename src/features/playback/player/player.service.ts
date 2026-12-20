@@ -1,4 +1,5 @@
 import { KoalaRecordingsManagerReadFile } from '@/core/infra/capacitor/koala-recordings-plugin/streaming';
+import { MidiRepresentation } from '@/domain/midi/midi';
 import { midiFilesService } from '@/domain/midi/midi-files.service';
 import { Midi } from '@tonejs/midi';
 import * as Tone from 'tone';
@@ -26,7 +27,8 @@ class TonePlayer {
     if (!bufferStr) return;
     const rawBuffer = Uint8Array.fromBase64(bufferStr);
     const midi = new Midi(rawBuffer);
-    midiFilesService.setMidiFile(uri, midi);
+    const midiRepresentation = this.toRepresentation(midi);
+    midiFilesService.setMidiFile(uri, midiRepresentation);
     console.log('[player] midi cache set', uri);
     return midi;
   }
@@ -39,7 +41,10 @@ class TonePlayer {
 
   private async getMidi(uri: string) {
     let midi = midiFilesService.getMidiFile(uri);
-    return midi ? midi : this.fetchMidi(uri);
+    if (midi) {
+      return this.fromRepresentation(midi);
+    }
+    return this.fetchMidi(uri);
   }
 
   private playMidi(midi: Midi): Promise<boolean> {
@@ -116,6 +121,18 @@ class TonePlayer {
   public stop() {
     this.cleanup(false);
     console.log('[playback] stopped');
+  }
+
+  private toRepresentation(midi: Midi): MidiRepresentation {
+    const json = midi.toJSON();
+    const midiRep: MidiRepresentation = { ...json, duration: midi.duration, durationTicks: midi.durationTicks };
+    return midiRep;
+  }
+
+  private fromRepresentation(midiRep: MidiRepresentation): Midi {
+    const midi = new Midi();
+    midi.fromJSON(midiRep);
+    return midi;
   }
 }
 
