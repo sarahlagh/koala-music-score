@@ -1,39 +1,25 @@
+import { GET_RECORDING_EDIT_ROUTE } from '@/app/routes';
 import { APPICONS } from '@/constants';
 import { RecordingResult } from '@/domain/recordings/recordings';
+import { PlayButton } from '@/features/playback';
 import IconButton from '@/shared/components/IconButton';
-import { IonItem, IonLabel } from '@ionic/react';
-import { useState } from 'react';
-import useHasMidiFileYet from '../hooks/useHasMidiFileYet';
+import { IonButtons, IonItem, IonLabel } from '@ionic/react';
+import { useNavigate } from 'react-router';
 
 type RecordingRowProps = {
   recording: RecordingResult;
 };
 
-const playerModule = import('@/features/playback');
-
 const RecordingRow = ({ recording }: RecordingRowProps) => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const hasMidiFile = useHasMidiFileYet(recording.id);
+  const navigate = useNavigate();
   return (
     <IonItem>
       <IonLabel>{recording.name}</IonLabel>
 
-      <IconButton
-        slot="end"
-        disabled={!hasMidiFile}
-        icon={isPlaying ? APPICONS.stop : APPICONS.play}
-        onClick={async () => {
-          const player = await playerModule.then((m) => m.player);
-          if (!isPlaying) {
-            setIsPlaying(true);
-            await player.play(recording.id);
-            setIsPlaying(false);
-          } else {
-            player.stop();
-            setIsPlaying(false);
-          }
-        }}
-      />
+      <IonButtons slot="end">
+        <PlayButton recordingId={recording.id} />
+        <IconButton icon={APPICONS.edit} onClick={() => navigate(GET_RECORDING_EDIT_ROUTE(recording.id))} />
+      </IonButtons>
     </IonItem>
   );
 };

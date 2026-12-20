@@ -8,9 +8,13 @@ const fetchRecordingsQuery = new StoreQueryDefinition<ParamValues, RecordingResu
   StoreTables.Recordings,
   ({ select, join, where }) => {
     join(StoreTables.RecordingsMetadata, (getCell, rowId) => rowId).as('metadata');
-    select('name');
     select('createdAt');
     select('updatedAt');
+    select((getCell) => {
+      const displayname = getCell('metadata', 'displayname');
+      if (displayname) return displayname as string;
+      return getCell('name') as string;
+    }).as('name');
     select('metadata', 'projectId');
     where((getCell) => !getCell('metadata', 'deletedBy'));
   },

@@ -23,11 +23,15 @@ export const recordingsSchema = {
 export type RecordingMetadataRow = {
   projectId: Id;
   deletedBy?: 'app' | 'fs';
+  description?: string;
+  displayname?: string;
 };
 
 export const recordingsMetadataSchema = {
   projectId: { type: 'string', required: true },
   deletedBy: { enum: deletionTypes },
+  displayname: { type: 'string' },
+  description: { type: 'string' },
 } as const satisfies Record<keyof RecordingMetadataRow, CellSchema>;
 
 export type Recording = WithId<RecordingFileRow & RecordingMetadataRow>;

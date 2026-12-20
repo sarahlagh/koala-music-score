@@ -20,6 +20,12 @@ const fetchDeletedRecordingsQuery = new StoreQueryDefinition<
   select('file', 'extension');
   select('deletedBy');
 
+  select((getCell) => {
+    const displayname = getCell('displayname');
+    if (displayname) return displayname as string;
+    return getCell('file', 'name') as string;
+  }).as('name');
+
   where((getCell) => getCell('deletedBy') !== undefined);
 });
 

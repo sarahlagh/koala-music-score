@@ -31,6 +31,7 @@ import '@ionic/react/css/core.css';
 import '@ionic/react/css/palettes/dark.class.css';
 
 /* Theme variables */
+import './theme/global.css';
 import './theme/variables.css';
 
 import { i18n } from '@lingui/core';

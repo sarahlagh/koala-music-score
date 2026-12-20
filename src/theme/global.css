@@ -1,0 +1,12 @@
+.content-v-center {
+  display: flex;
+  height: 100%;
+
+  text-align: center;
+
+  ion-note {
+    height: 100%;
+    display: inline-block;
+    align-content: center;
+  }
+}

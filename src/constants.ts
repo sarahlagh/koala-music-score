@@ -1,6 +1,8 @@
 import {
+  caretBackOutline,
   caretForwardCircleOutline,
   constructSharp,
+  createOutline,
   folderSharp,
   home,
   informationCircleOutline,
@@ -36,4 +38,8 @@ export const APPICONS = {
   warning: warningOutline,
   info: informationCircleOutline,
   runNow: caretForwardCircleOutline,
+  // rename: createOutline,
+  // more: ellipsisVertical,
+  edit: createOutline,
+  back: caretBackOutline,
 };
